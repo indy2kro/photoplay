@@ -1,0 +1,12 @@
+/* Fonts of the films. Add one with: npm run font -- "Rye" 400 */
+@font-face{font-family:'Alegreya';font-weight:500;font-style:italic;src:url(../fonts/alegreya-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Alegreya';font-weight:500;font-style:italic;src:url(../fonts/alegreya-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-02FF;font-display:swap}
+@font-face{font-family:'League Gothic';src:url(../fonts/league-gothic-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:'League Gothic';src:url(../fonts/league-gothic-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF;font-display:block}
+@font-face{font-family:'Lilita One';font-weight:400;font-style:normal;src:url(../fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Lilita One';font-weight:400;font-style:normal;src:url(../fonts/lilita-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF;font-display:swap}
+@font-face{font-family:'Nunito';font-weight:700;font-style:normal;src:url(../fonts/nunito-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Nunito';font-weight:700;font-style:normal;src:url(../fonts/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF;font-display:swap}
+@font-face{font-family:'Special Elite';font-weight:400;font-style:normal;src:url(../fonts/special-elite-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Courier Prime';font-weight:700;font-style:normal;src:url(../fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Courier Prime';font-weight:700;font-style:normal;src:url(../fonts/courier-prime-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF;font-display:swap}

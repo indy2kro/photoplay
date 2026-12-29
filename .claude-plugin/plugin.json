@@ -1,0 +1,9 @@
+{
+  "name": "photoplay",
+  "version": "0.1.0",
+  "description": "Turns the photos of a trip into a short film: a video to send, and a web page to play with.",
+  "author": { "name": "Cristi Radu" },
+  "repository": "https://github.com/indy2kro/photoplay",
+  "license": "MIT",
+  "keywords": ["photos", "travel", "film", "video", "story", "family"]
+}

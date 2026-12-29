@@ -1,0 +1,25 @@
+# Made by npm run build ("server": "apache" in photoplay.config.json). Every part is optional: a server without the module skips it.
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+    AddType audio/mpeg .mp3
+    AddType text/javascript .js
+    AddDefaultCharset utf-8
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow, noarchive, noimageindex"
+    Header set X-Content-Type-Options "nosniff"
+    # Pages: always look for a newer version. Pictures, music, fonts, scripts: keep for 30 days
+    Header set Cache-Control "no-cache"
+    <FilesMatch "\.(avif|webp|jpg|mp3|woff2|js|css)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript
+    </IfModule>
+</IfModule>

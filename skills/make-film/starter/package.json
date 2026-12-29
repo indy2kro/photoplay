@@ -1,0 +1,35 @@
+{
+  "name": "our-films",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "us-atlas": "^3.0.1",
+    "world-atlas": "^2.0.2"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "photos": "node scripts/py.mjs gather",
+    "py": "node scripts/py.mjs",
+    "music": "node scripts/py.mjs music",
+    "font": "node scripts/font.mjs",
+    "map": "node scripts/atlas.mjs",
+    "cover": "node scripts/cover.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "look": "node scripts/look.mjs",
+    "movie": "node scripts/movie.mjs",
+    "live": "node scripts/live.mjs",
+    "uploaded": "node -e \"require('fs').copyFileSync('site-manifest.json','uploaded-manifest.json');console.log('Noted: the server now has this build.')\"",
+    "example": "node scripts/example.mjs"
+  }
+}

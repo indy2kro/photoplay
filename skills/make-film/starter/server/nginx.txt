@@ -1,0 +1,36 @@
+server {
+    listen 80;
+    server_name {{HOST}};
+    root {{ROOT}};
+    index index.html;
+    charset utf-8;
+    autoindex off;
+
+    gzip on;
+    gzip_types text/css text/javascript application/javascript;
+
+    # Pages: always check for a newer version
+    location {{MOUNT}} {
+        try_files $uri $uri/ =404;
+        add_header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "no-cache";
+    }
+
+    # Pictures, music, fonts, scripts: keep for 30 days
+    location ~* ^{{MOUNT_RE}}.*\.(avif|webp|jpg|mp3|woff2|js|css)$ {
+        types {
+            image/avif avif;
+            image/webp webp;
+            image/jpeg jpg;
+            audio/mpeg mp3;
+            font/woff2 woff2;
+            text/javascript js;
+            text/css css;
+        }
+        try_files $uri =404;
+        add_header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "public, max-age=2592000";
+    }
+}

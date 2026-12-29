@@ -1,0 +1,17 @@
+# Python tools for the photos, the music and the cutouts. npm run setup installs them into .venv
+# Macs get the newest version that exists for their system: newer ones need macOS 14 or 15. Macs with an Intel chip need a little older ones
+gdown>=6,<7
+ImageHash==5.0.3
+imageio-ffmpeg>=0.6
+numpy==2.5.5; sys_platform != "darwin" or platform_machine != "x86_64"
+numpy>=2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+onnxruntime==1.32.0; sys_platform != "darwin"
+onnxruntime>=1.22; sys_platform == "darwin" and platform_machine == "arm64"
+onnxruntime>=1.22,<1.24; sys_platform == "darwin" and platform_machine == "x86_64"
+opencv-python-headless==5.1.0.95; sys_platform != "darwin"
+opencv-python-headless>=4.10,<6; sys_platform == "darwin"
+pillow==13.0.0
+pillow_heif==1.9.0
+rembg==2.0.98; sys_platform != "darwin" or platform_machine != "x86_64"
+rembg>=2.0.90; sys_platform == "darwin" and platform_machine == "x86_64"
+scipy==1.18.1

@@ -1,0 +1,19 @@
+{
+  "languages": ["en", "de"],
+  "people": ["Neil", "Buzz", "Mike"],
+  "tone": "warm and a little funny, never at the cost of the crew",
+  "privacy": {
+    "namesInFilms": "first names",
+    "neverShow": [],
+    "photosOfOtherPeoplesChildren": "ask"
+  },
+  "baseUrl": "http://localhost:4321/",
+  "outputDir": "site",
+  "landing": "root",
+  "serverRoot": "",
+  "madeWith": true,
+  "site": {
+    "en": { "title": "Two films, fifteen photos", "head": ["Two films,", "fifteen photos."], "about": "The same trip, told in two ways." },
+    "de": { "title": "Zwei Filme, fünfzehn Fotos", "head": ["Zwei Filme,", "fünfzehn Fotos."], "about": "Dieselbe Reise, auf zwei Arten erzählt." }
+  }
+}

@@ -1,0 +1,74 @@
+# Guide
+
+## Before the first film
+**Choose one trip.** A long weekend with 100 photos is better for a start than the big journey with 3000.
+
+**Think of three sentences**: the best moment, what went wrong, what you still laugh about. This makes a bigger difference than any plan, because photos show what people looked at and not what was funny.
+
+## What to say
+| When | For example |
+|---|---|
+| Start | "Make a film of our trip to Rome. Photos: D:/Photos/Rome" |
+| Photos in the cloud | "The photos are here: https://www.dropbox.com/scl/fo/..." or "they are in my synced Google Drive, under Trips/Rome" |
+| Only some days of a camera roll | "Use my whole camera folder, but only 1 to 8 June" |
+| Notes in an app | "The plan is in Notion, the page is called Rome 2025" (with the connector switched on in Claude) |
+| A wish for the style | "No talking animals please, something calm" or "tell it from the view of the rental car" |
+| Facts | "On photo 12 it is Ana who fell into the fountain, and she thinks it is funny" |
+| Changes | "The text at the bridge is too fast", "a better photo for the market", "shorter" |
+| Languages | "Also in Spanish, for my parents" |
+| The video | "Give me the video, upright, for the phone" |
+| Settings | "The films should be in Portuguese first, and in English", "everything a bit slower, for Grandma" |
+| A second look | "Review the film before I send it" |
+| Online | "How do I put this on the internet, only for the family?" |
+
+## The styles
+Claude suggests three that fit your trip. You can also ask for one:
+
+| Classic | With a frame | With a narrator |
+|---|---|---|
+| Highlight reel | Field guide | Somebody from the place who saw everything and understood half of it: |
+| Travel diary | Hotel or restaurant review | a cat, a ferry, a snowman, |
+| The route, with a map | Museum guide | the rental car, |
+| Then and now | Packing list, menu, paint card | the Moon |
+| A letter | Silent film, saga, heist | |
+
+The two example films show how far apart the same photos can end up:
+
+| | "My First Guests" | "Eight Days in July" |
+|---|---|---|
+| Told by | The Moon, who never had visitors before | The travellers |
+| Running thing | A guest counter in the corner | The date in the corner |
+| First line at the ladder | "And then somebody was at the door." | "Four days on the road." |
+| Special | A footprint that you can try to sweep away | A map of "the part of the trip that fits on a map" |
+| Length | Two minutes | A minute and a half |
+
+## Your folder
+```
+our-films/
+  photoplay.config.json   people, languages, tone, privacy, "madeWith"
+  trips/rome.json         where the photos and notes of one trip are
+  src/films/rome.mjs      the film: photos, words, times
+  movies/rome.mp4         the video
+  site/                   the website, ready to upload
+  work/, inbox/           working copies, never upload
+```
+`photos/`, `trips/`, `inbox/`, `work/` and `movies/` stay out of git. If you keep the folder on GitHub, make the repository **private** all the same: the film texts have names in them, and `slugs.json` has the addresses of your films.
+
+Originals can stay where they are. Once a film is finished, `inbox/` can go. Keep `work/<trip>/masters` if you may want to change the film later.
+
+## Good to know
+- **Names.** Claude does not recognise people. It asks for names only where the story needs them.
+- **Children.** Tell Claude what is all right. The setting `photosOfOtherPeoplesChildren` is "ask" at first.
+- **Sound.** Browsers allow music only after a tap: that is why every film has a Start button. The video starts with music.
+- **Old photos.** Scans have the date of the scan. Put the real date into the file name: `1987-07-14 beach.jpg`.
+- **Two cameras** often disagree about the time. Say "my camera was an hour off".
+
+## When something does not work
+| | |
+|---|---|
+| "Stopped at: photo tools" during setup | Python 3.12 or newer is missing, or there is no space left. Installing [uv](https://docs.astral.sh/uv) solves most Python problems |
+| "has no photos in it. Is the link shared ..." | Open the link in a private browser window. If you have to sign in, others cannot use it either |
+| Photos from a synced folder are missing | They are only in the cloud. In the desktop app: "always keep on this device" |
+| All photos have the same date | They were copied without their data. Get them again from the phone or Takeout, or tell Claude the days |
+| A link preview shows no picture in the chat | `baseUrl` in `photoplay.config.json` is not the real address yet |
+| Nothing moves in the film | "Reduce motion" is switched on in the system. The film respects it. The video always moves |

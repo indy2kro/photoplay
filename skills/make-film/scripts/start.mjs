@@ -1,0 +1,15 @@
+// Starts a film project: copies the starter into a folder of the user. Usage: node start.mjs <folder> [--example]
+// --example adds two finished films made from the same public domain photos (Apollo 11), to look at and to copy from. Never overwrites a file.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const here = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), example = process.argv.includes('--example'), to = process.argv.slice(2).find(a => !a.startsWith('--')); if (!to) { console.error('Usage: node start.mjs <folder> [--example]'); process.exit(2); }
+const dir = path.resolve(to), was = fs.existsSync(path.join(dir, 'photoplay.config.json')); if (fs.existsSync(dir) && fs.readdirSync(dir).length && !was && !process.argv.includes('--here')) { console.error(`${dir} has other files in it. Choose an empty or new folder (or add --here to put the project beside them).`); process.exit(1); }
+const no = m => { console.error(m); process.exit(1); };
+if (example && was) no(`There is already a project in ${dir}. The examples have their own settings and fonts, so give them their own folder: node start.mjs <other folder> --example`);
+if (!was && fs.existsSync(path.join(dir, 'package.json'))) no(`${dir} has a package.json of another project. Choose another folder, for example ${path.join(dir, 'films')}.`);
+const walk = (d, r = '') => fs.readdirSync(path.join(d, r), { withFileTypes: true }).flatMap(e => e.name === 'node_modules' || e.name === '__pycache__' ? [] : e.isDirectory() ? walk(d, path.join(r, e.name)) : [path.join(r, e.name)]); const kept = [], mine = new Set();
+/* the example first: it brings its own settings, which the starter then does not replace */
+for (const src of [...(example ? ['example'] : []), ...(was ? [] : ['starter'])]) for (const f of walk(path.join(here, src))) { const from = path.join(here, src, f), out = path.join(dir, f); if (fs.existsSync(out)) { if (!mine.has(f)) kept.push(f); continue; } fs.mkdirSync(path.dirname(out), { recursive: true }); fs.copyFileSync(from, out); mine.add(f); }
+/* a folder that had its own .gitignore: the photos, notes and share links must stay out of git all the same */
+if (kept.includes('.gitignore')) { const g = path.join(dir, '.gitignore'), has = fs.readFileSync(g, 'utf8'), lines = has.split(/\r?\n/), add = fs.readFileSync(path.join(here, 'starter/.gitignore'), 'utf8').split(/\r?\n/).filter(l => l && !l.startsWith('#') && !lines.includes(l)); if (add.length) fs.writeFileSync(g, `${has.replace(/\n?$/, '\n')}\n# Photoplay: photos, planning notes and everything made from them\n${add.join('\n')}\n`); kept.splice(kept.indexOf('.gitignore'), 1); console.log('Added the private folders to your .gitignore'); }
+for (const d of ['photos', 'src/films', 'src/art', 'src/music', 'src/words', 'trips', 'assets']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+console.log(`${dir}: ${mine.size} files${kept.length ? `; NOT replaced, because you had them: ${kept.join(', ')}` : ''}\nNext, in that folder: npm run setup${example ? ', then npm run example' : ''}`);

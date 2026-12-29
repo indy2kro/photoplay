@@ -1,0 +1,18 @@
+// Makes AVIF and WebP files (no metadata) for the pictures a film uses, and for the other-language versions of drawings with lettering (masters/<language>, shown as <name>-<language>). Finished files are cached in build/cache. Nothing is read again while the pictures, the music and the cover are the same as last time.
+import sharp from 'sharp'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { LANGS } from '../src/engine/lang.mjs';
+const sha = b => crypto.createHash('sha1').update(b).digest('hex'), stat = f => { const s = fs.statSync(f); return [f, s.mtimeMs, s.size]; };
+/* files = { path inside the film's folder: [sha1, where it is now] } */
+export async function media(trip, last) {
+  const more = LANGS.slice(1), src = n => { const [, p, l] = n.match(/^([^-]+)-?(.*)$/); /* pt-br has a hyphen too */ return l ? `${trip.masters}/${l}/${p}.png` : `${trip.masters}/${p}.png`; }, plain = [...new Set(JSON.stringify([trip.scenes, trip.card.art, trip.places?.me]).match(/"[pbceghd]\d+"/g).map(s => s.slice(1, -1)))], names = [...plain, ...plain.flatMap(n => more.map(l => `${n}-${l}`)).filter(n => fs.existsSync(src(n)))], cache = `build/cache/${trip.id}`, extra = [[trip.music.file, 'music.mp3'], [trip.cover, 'cover.jpg'], ...more.map(l => [trip.cover.replace('.jpg', `-${l}.jpg`), `cover-${l}.jpg`])].filter(([f]) => fs.existsSync(f)), icons = ['icon.png', 'touch.png'].map(f => [path.join(path.dirname(trip.cover), f), f]); // tab icons, made by scripts/cover.mjs
+  const none = plain.filter(n => !fs.existsSync(src(n))); if (none.length) throw new Error(`${trip.id}: these pictures were not made yet: ${none.join(', ')}. See "Picture names" in docs/film-reference.md`); if (!fs.existsSync(trip.music.file)) throw new Error(`${trip.id}: no music yet (${trip.music.file}). Run: npm run music -- ${trip.id}`); if (!fs.existsSync(trip.cover)) throw new Error(`${trip.id}: no link preview yet (${trip.cover}). Run: npm run cover -- ${trip.id}`);
+  const stamp = sha(JSON.stringify([names.map(n => [n, stat(src(n))]), [...extra, ...icons].map(([f]) => stat(f))])); if (last?.stamp === stamp && last.files && Object.values(last.files).every(([, f]) => fs.existsSync(f))) return { ...last, made: 0, kept: true };
+  const info = {}, jobs = []; fs.mkdirSync(cache, { recursive: true });
+  for (const n of names) { const from = src(n), m = await sharp(from).metadata(), t = fs.statSync(from).mtimeMs; let widths = [480, 960, 1600].filter(w => w <= m.width); if (n[0] === 'e') widths = [480, m.width]; info[n] = { w: m.width, h: m.height, widths };
+    for (const w of widths) for (const x of ['avif', 'webp']) jobs.push({ n, w, x, src: from, t, f: `${cache}/${n}-${w}.${x}` }); }
+  const todo = jobs.filter(j => !fs.existsSync(j.f) || fs.statSync(j.f).mtimeMs < j.t); let k = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (k < todo.length) { const j = todo[k++], cut = 'ce'.includes(j.n[0]), s = sharp(j.src).resize({ width: j.w, withoutEnlargement: true }); await (j.x === 'avif' ? s.avif({ quality: cut ? 52 : 48, effort: 4 }) : s.webp({ quality: cut ? 68 : 60, effort: 4 })).toFile(j.f); } }));
+  const h = crypto.createHash('sha1'), files = {}; for (const j of jobs) { const b = fs.readFileSync(j.f); h.update(b); files[`img/${path.basename(j.f)}`] = [sha(b), j.f]; }
+  for (const [from, to] of extra) { const b = fs.readFileSync(from); h.update(b); files[to] = [sha(b), from]; }
+  for (const [from, to] of icons) files[to] = [sha(fs.readFileSync(from)), from];
+  return { media: info, ver: h.digest('hex').slice(0, 8), stamp, files, made: todo.length };
+}

@@ -1,0 +1,19 @@
+{
+  "languages": ["en"],
+  "openInVisitorsLanguage": false,
+  "readingTime": 1,
+  "people": [],
+  "tone": "warm and a little funny",
+  "privacy": {
+    "namesInFilms": "first names",
+    "neverShow": [],
+    "photosOfOtherPeoplesChildren": "ask"
+  },
+  "baseUrl": "http://localhost:4321/",
+  "outputDir": "site",
+  "landing": "root",
+  "server": "static",
+  "serverRoot": "",
+  "madeWith": true,
+  "site": {}
+}

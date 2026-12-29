@@ -1,0 +1,10 @@
+---
+/* First thing in <head>. The first language of the site has the plain addresses; who chose another one once gets it on every plain address. The other addresses never send anybody away.
+   With "openInVisitorsLanguage": true in photoplay.config.json, a first visit opens in the language of the browser if the site has it (not in the tests: they need to know where they are). */
+import { conf, LANGS, DEFAULT } from '../engine/lang.mjs';
+const { lang } = Astro.props;
+---
+{LANGS.length > 1 && lang === DEFAULT && <script is:inline define:vars={{ all: LANGS, others: LANGS.slice(1), guess: !!conf.openInVisitorsLanguage }}>try { let l = localStorage.getItem('lang'); if (!l && guess && !navigator.webdriver) for (const n of navigator.languages) { const c = n.toLowerCase(); if (l = all.find((a) => a === c) || all.find((a) => a.split('-')[0] === c.split('-')[0])) break; } if (others.includes(l)) location.replace(l + '/' + location.search + location.hash); } catch {}</script>}
+{LANGS.length > 1 && <script is:inline>
+addEventListener('click', (e) => { const a = e.target.closest?.('a.lang'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; try { localStorage.setItem('lang', a.dataset.lang); } catch {} e.preventDefault(); location.replace(a.href + (window.__here ? window.__here() : location.hash)); });
+</script>}

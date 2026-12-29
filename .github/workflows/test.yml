@@ -1,0 +1,30 @@
+# Makes the two example films on Windows, macOS and Linux, from nothing, and runs every test on them.
+name: test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  example:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: node skills/make-film/scripts/start.mjs films --example
+      - if: runner.os == 'Linux'
+        run: npx --yes playwright install-deps chromium
+      - run: npm run setup
+        working-directory: films
+      - run: npm run example
+        working-directory: films
+      - run: npm run check
+        working-directory: films
+      - run: npm run movie -- moon --quick
+        working-directory: films

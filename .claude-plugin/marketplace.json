@@ -1,0 +1,6 @@
+{
+  "name": "photoplay",
+  "description": "Photoplay: trip photos become a short film.",
+  "owner": { "name": "Cristi Radu" },
+  "plugins": [{ "name": "photoplay", "source": "./", "description": "Turns the photos of a trip into a short film: a video to send, and a web page to play with." }]
+}

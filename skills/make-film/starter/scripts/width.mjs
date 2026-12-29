@@ -1,0 +1,10 @@
+// How wide is a line in the display font of a film, in em? Measured while building, so that a long title gets smaller letters instead of leaving its poster or its cover.
+import fs from 'node:fs'; import { create } from 'fontkitten'; import { RANGE } from './subsets.mjs';
+const F = 'src/fonts', open = {}, plain = s => s.normalize('NFD').replace(/\p{M}/gu, '');
+export function width(family, weight, text) { const n = family.toLowerCase().replaceAll(' ', '-'), file = [weight, 400, 700].map(w => `${n}-latin-${w}-normal.woff2`).find(f => fs.existsSync(`${F}/${f}`)); if (!file) throw new Error(`No font file for ${family}: npm run font -- "${family}"`); const fonts = Object.keys(RANGE).map(s => file.replace('-latin-', `-${s}-`)).filter(f => fs.existsSync(`${F}/${f}`)).map(f => open[f] ||= create(fs.readFileSync(`${F}/${f}`)));
+  /* every letter in the file that has it; a letter that no file has counts as a wide one */
+  const one = c => { for (const v of [c, plain(c)]) for (const f of fonts) if (v && f.hasGlyphForCodePoint(v.codePointAt(0))) return f.glyphForCodePoint(v.codePointAt(0)).advanceWidth / f.unitsPerEm; return .7; }; return [...text.normalize('NFC')].reduce((a, c) => a + one(c), 0); }
+/* the poster title as CSS: the font size (in % of the poster) is lowered until the widest line fits */
+export function cardTitle(t) { const c = t.card, size = +c.title.match(/font-size:([\d.]+)cqw/)[1], second = +(c.second?.match(/font-size:([\d.]+)em/)?.[1] || 1), up = !/text-transform:none/.test(c.title), wide = Math.max(...t.title.map((l, i) => width(t.theme.display, +(c.title.match(/font-weight:(\d+)/)?.[1] || 400), up ? l.toUpperCase() : l) * (i ? second : 1))); return size * wide > 93 ? `${c.title};font-size:${(93 / wide).toFixed(2)}cqw` : c.title; }
+/* the widest line of the cover title, in em of the h1. theme.look.first = the size of the first line, as a part of the second */
+export const coverTitle = t => Math.max(...t.title.map((l, i) => width(t.theme.display, t.theme.look?.heavy || 400, l) * (i ? 1 : t.theme.look?.first || 1)));

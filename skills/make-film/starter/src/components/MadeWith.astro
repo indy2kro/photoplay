@@ -1,0 +1,6 @@
+---
+/* "Made with Photoplay": a small credit for the tool, on the front page and on the covers of the films. Switch it off with "madeWith": false in photoplay.config.json. The films belong to you. */
+import { conf } from '../engine/lang.mjs';
+const url = 'https://github.com/indy2kro/photoplay';
+---
+{conf.madeWith !== false && <p class="made">Made with {url ? <a href={url} target="_blank" rel="noopener noreferrer">Photoplay</a> : <span>Photoplay</span>}</p>}

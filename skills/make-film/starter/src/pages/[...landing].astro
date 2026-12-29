@@ -1,0 +1,76 @@
+---
+import '../styles/landing.css'; import Languages from '../components/Languages.astro'; import MadeWith from '../components/MadeWith.astro'; import Remember from '../components/Remember.astro';
+import { LANGS, UI, folder, localize, pictures } from '../engine/lang.mjs'; import { cardTitle } from '../../scripts/width.mjs';
+import slugs from '../../slugs.json';
+const info = import.meta.glob('../../build/media/*.json', { eager: true });
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { landing: `${process.env.LANDING || ''}${folder(lang)}`.replace(/\/$/, '') || undefined }, props: { lang } })); }
+const { lang } = Astro.props, ui = UI[lang], words = import.meta.glob('../words/*/*.mjs', { eager: true });
+const trips = Object.values(import.meta.glob('../films/*.mjs', { eager: true })).map((m) => localize(m.default, lang, words[`../words/${lang}/${m.default.id}.mjs`]?.default)).sort((a, b) => b.card.date.localeCompare(a.card.date)) /* newest first */;
+const base = import.meta.env.BASE_URL, img = (t, n) => { const { media, ver } = info[`../../build/media/${t.id}.json`].default, m = pictures(media, lang)[n], f = m.f || n; return { set: (x) => m.widths.map((w) => `${base}t/${slugs[t.id]}/img/${f}-${w}.${x}?v=${ver} ${w}w`).join(', '), src: `${base}t/${slugs[t.id]}/img/${f}-480.webp?v=${ver}`, w: m.w, h: m.h }; };
+const title = ui.title, here = (l) => `${base}${process.env.LANDING || ''}${folder(l)}`;
+/* films by year, and pages of whole years: a page is full when it has 8 films, so a year is never split */
+const years = [...new Set(trips.map((t) => t.card.date.slice(0, 4)))].map((y) => ({ y, films: trips.filter((t) => t.card.date.startsWith(y)), page: 0 })), pages = [];
+for (const q of years) { if (!pages.length || pages.at(-1).n >= 8) pages.push({ n: 0, first: q.y, last: q.y }); const p = pages.at(-1); p.n += q.films.length; p.last = q.y; q.page = pages.length - 1; }
+const size = '(max-width:640px) 58vw, (max-width:1000px) 40vw, 420px';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<Remember lang={lang} />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16211f">
+<title>{title}</title>
+<meta name="description" content={ui.about}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={ui.about}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={new URL(here(lang), Astro.site).href}>
+<meta property="og:image" content={new URL(`${base}t/${slugs[trips[0].id]}/cover${folder(lang) && `-${lang}`}.jpg?v=${info[`../../build/media/${trips[0].id}.json`].default.ver}`, Astro.site).href}>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href={`${base}icon.png`}>
+<link rel="apple-touch-icon" href={`${base}touch.png`}>
+</head>
+<body class="all">
+{LANGS.length > 1 && <div id="flag"><Languages lang={lang} page={here} /></div>}
+<header><h1><span>{ui.head[0]}</span> <span>{ui.head[1]}</span></h1><p>{ui.about}</p></header>
+<main>
+{years.length > 1 && <nav class="bar" aria-label={ui.years}><div class="jump">{years.map((q) => <a href={`#y${q.y}`} data-page={q.page}>{q.y}</a>)}</div>
+<div class="view" role="group" aria-label={ui.order} hidden><button type="button" data-view="year" aria-pressed="true">{ui.byYear}</button><button type="button" data-view="list" aria-pressed="false">{ui.oneList}</button></div></nav>}
+<div class="years">
+{years.map((q) => <section class="year" id={`y${q.y}`} data-page={q.page} data-n={Math.min(4, q.films.length)}><h2><span>{q.y}</span><small>{q.films.length === 1 ? ui.oneFilm : ui.manyFilms.replace('#', q.films.length)}</small></h2><ul class="films">
+{q.films.map((t) => <li><a class="film" href={`${base}t/${slugs[t.id]}/${folder(lang)}`} aria-label={`${t.pageTitle}. ${t.card.place}, ${t.card.when}. ${t.card.by}.`}>
+  <span class="poster" style={`--bg:${t.card.bg};--fg:${t.card.fg};--display:'${t.theme.display}'`}>
+    {t.card.art.map(([n, css]) => { const k = trips.indexOf(t); const i = img(t, n); return <picture><source type="image/avif" srcset={i.set('avif')} sizes={size}><img style={css} src={i.src} srcset={i.set('webp')} sizes={size} width={i.w} height={i.h} alt="" loading={k ? 'lazy' : 'eager'}></picture>; })}
+    <b aria-hidden="true" style={cardTitle(t)}>{t.title.map((l, i) => <span style={i && t.card.second}>{l}</span>)}</b>
+  </span>
+  <span class="meta"><span>{t.card.place}, {t.card.when}</span><span>{t.card.by}</span></span></a></li>)}
+</ul></section>)}
+</div>
+{pages.length > 1 && <nav class="pager" aria-label={ui.pages} hidden>{pages.map((p, i) => <a href={`#y${p.first}`} data-page={i}>{p.first === p.last ? p.first : `${p.last} – ${p.first}`}</a>)}</nav>}
+</main>
+<footer>{ui.foot}<MadeWith /></footer>
+<script is:inline>
+/* Without this script the page shows every film. With it: one page of years at a time, and the choice between years and one list. */
+(() => {
+  const all = (q) => [...document.querySelectorAll(q)], S = all('.year'), root = document.querySelector('.years'), keep = (s, k, v) => { try { return v === undefined ? s.getItem(k) : s.setItem(k, v); } catch { return null; } };
+  const view = (v) => { root.classList.toggle('list', v === 'list'); all('.view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); };
+  const page = (n, y) => { S.forEach((s) => { s.hidden = s.dataset.page != n; }); all('.pager a').forEach((a) => a.dataset.page == n ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); all('.jump a').forEach((a) => { a.classList.toggle('here', a.dataset.page == n); a.hash === '#' + y ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    const j = document.querySelector('.jump'), h = j?.querySelector('.here'); if (h) j.scrollLeft = h.offsetLeft - j.offsetLeft - 60; };
+  const go = (id, move) => { const s = S.find((s) => s.id === id) || S[0]; page(s.dataset.page, move ? s.id : ''); if (move) (root.classList.contains('list') ? s.querySelector('li') : s).scrollIntoView(); };
+  all('.view,.pager').forEach((e) => { e.hidden = false; });
+  view(keep(localStorage, 'films') === 'list' ? 'list' : 'year');
+  all('.view button').forEach((b) => { b.onclick = () => { view(b.dataset.view); keep(localStorage, 'films', b.dataset.view); }; });
+  /* the same year twice: the address does not change, so go there by hand */
+  all('.jump a,.pager a').forEach((a) => a.addEventListener('click', () => { if (a.hash === location.hash) go(a.hash.slice(1), true); }));
+  addEventListener('hashchange', () => go(location.hash.slice(1), !!location.hash));
+  /* back from a film: the same place as before */
+  all('a.film').forEach((a) => a.addEventListener('click', () => keep(sessionStorage, 'film', a.closest('.year').id)));
+  const last = location.hash.slice(1) || keep(sessionStorage, 'film'); keep(sessionStorage, 'film', ''); go(last, !!last);
+})();
+</script>
+</body>
+</html>

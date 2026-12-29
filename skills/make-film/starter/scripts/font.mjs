@@ -1,0 +1,9 @@
+// Adds an open source font from Fontsource (https://fontsource.org) to the films, and writes its licence into CREDITS.md. Usage: npm run font -- "Rye" [400] [italic]
+import fs from 'node:fs'; import { RANGE, needed } from './subsets.mjs'; import { execSync } from 'node:child_process';
+const [name, w = '400', style = 'normal'] = process.argv.slice(2); if (!name || !/^[\w ]+$/.test(name) || !/^\d00$/.test(w) || !/^(normal|italic)$/.test(style)) { console.error('Usage: npm run font -- "Rye" [400] [italic]'); process.exit(2); }
+const id = name.toLowerCase().replaceAll(' ', '-'), dir = `node_modules/@fontsource/${id}`; if (!fs.existsSync(dir)) execSync(`npm install --no-save --no-audit --no-fund @fontsource/${id}`, { stdio: 'inherit' });
+const F = 'src/styles/fonts.css', css = fs.readFileSync(F, 'utf8'); let add = '', got = 0;
+for (const s of needed) { const f = `${id}-${s}-${w}-${style}.woff2`; if (!fs.existsSync(`${dir}/files/${f}`)) { console.log(`${name} has no ${s} letters in ${w} ${style}`); continue; } got++; fs.copyFileSync(`${dir}/files/${f}`, `src/fonts/${f}`); if (!css.includes(f)) add += `@font-face{font-family:'${name}';font-weight:${w};font-style:${style};src:url(../fonts/${f}) format("woff2");${RANGE[s] && `unicode-range:${RANGE[s]};`}font-display:swap}\n`; }
+if (!got) { console.error(`Nothing added. Weights and styles: ${[...new Set(fs.readdirSync(`${dir}/files`).map(f => f.match(/-(\d00)-(\w+)\./)?.slice(1).join(' ')))].join(', ')}`); process.exit(1); }
+if (add) { fs.appendFileSync(F, add); const lic = JSON.parse(fs.readFileSync(`${dir}/package.json`, 'utf8')).license, C = 'CREDITS.md', old = fs.existsSync(C) ? fs.readFileSync(C, 'utf8') : '# Credits\n'; if (!old.includes(`Font ${name},`)) fs.writeFileSync(C, `${old.trimEnd()}\n- Font ${name}, ${lic}, https://fontsource.org/fonts/${id}\n`); }
+console.log(name, w, style, add ? 'added' : 'was there');
