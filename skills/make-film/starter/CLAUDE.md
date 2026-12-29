@@ -32,7 +32,7 @@ Short films made from our own photos with Photoplay: real photos, camera moves, 
 | `npm run check` | Tests what changed |
 | `npm run movie -- <id> [phone]` | The video file, in `movies/` |
 | `npm run preview` | http://localhost:4321/ |
-| `npm run online` | Shows what would be public. `-- login`, `-- yes <name>`, `-- off`: `docs/settings.md` |
+| `npm run online` | Shows what would be public. `-- login`, `-- connect`, `-- yes ...`, `-- zip`, `-- off`: `docs/online.md` |
 
 Languages of one film: `<id>/de`. Test in small steps: the scene, then the film, then everything once.
 

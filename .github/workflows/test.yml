@@ -45,6 +45,19 @@ jobs:
         working-directory: films
       - name: Test going online, with a stand-in for the host
         run: node tests/online.mjs films
+      - name: Install rclone (Linux)
+        if: runner.os == 'Linux'
+        env: # the rclone of Ubuntu is old and has no FTP server for the test
+          VERSION: v1.76.1
+          SHA256: 76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO --retry 3 "https://github.com/rclone/rclone/releases/download/$VERSION/rclone-$VERSION-linux-amd64.zip"
+          echo "$SHA256  rclone-$VERSION-linux-amd64.zip" | sha256sum --check
+          unzip -q -j "rclone-$VERSION-linux-amd64.zip" '*/rclone' -d rclone
+          echo "$RUNNER_TEMP/rclone" >> "$GITHUB_PATH"
+      - name: Test web hosting, a server, a NAS and the zip
+        run: node tests/server.mjs films
       - name: Record a video
         run: npm run movie -- moon --quick
         working-directory: films

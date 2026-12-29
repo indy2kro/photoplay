@@ -1,5 +1,5 @@
 ## nginx
-Copy the files to `{{UP}}` on the server. nginx does not read settings from the website folder, so this goes into its own configuration, for example `/etc/nginx/sites-available/{{HOST}}`:
+Copy the files to `{{UP}}` on the server, by hand or with `npm run online` (`docs/online.md`). nginx does not read settings from the website folder, so this goes into its own configuration, for example `/etc/nginx/sites-available/{{HOST}}`:
 
 ```nginx
 {{NGINX}}

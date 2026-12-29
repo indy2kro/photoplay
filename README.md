@@ -69,7 +69,7 @@ English only, one front page and a small credit line are the start. You can choo
 - **Languages**: one or several, and which one is the default. Buttons are ready in nine languages, others can be added. Visitors can switch, or land in the language of their browser.
 - **Reading time**: longer for children, older viewers, or a second language.
 - **Tone and privacy**: how funny, which names, what is never shown.
-- **Where it lives**: a video only, a free website at Cloudflare that Claude sets up with you, shared hosting (Apache), your own nginx, Netlify, or any host for static files.
+- **Where it lives**: a video only, a free website at Cloudflare that Claude sets up with you, your web hosting, your own server (Apache or nginx), a NAS at home, Netlify, or any host for static files. [Which one fits me?](skills/make-film/starter/docs/online.md)
 
 All settings: [settings.md](skills/make-film/starter/docs/settings.md).
 

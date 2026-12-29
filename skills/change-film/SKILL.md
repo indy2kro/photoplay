@@ -32,14 +32,15 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 6. Say what changed. If the film is online, offer to bring it up to date there. With `online.json`: "Online" below. Otherwise `DEPLOY.md` lists what to upload **and what to delete there**: a removed photo stays reachable until its file is deleted.
 
 ## Online
-Ask where, if they did not say: "no idea" or "free" = Cloudflare, with the steps here. Web space of a hosting company, own server, Netlify: set `server` and `baseUrl`, build, and `DEPLOY.md` has the steps. There the user uploads, not you.
+Ask where, if they did not say, with the table "Which one fits me?" in `docs/online.md`: only the video, Cloudflare ("no idea" or "free"), their web hosting, their own server, a NAS at home. Recommend one. The steps below are for all; what is special for each place is in `docs/online.md`. Netlify and other hosts: set `server` and `baseUrl`, build, and `DEPLOY.md` has the steps. There the user uploads, not you.
 
 1. The film must be finished: `npm run check` says "All clear", and `review-film` found no open Must.
 2. `npm run online` shows what would be public. It uploads nothing.
-3. Tell them in plain words: which films (all of them, not only the new one), who can be seen in them, that everybody with a link can open it and pass it on, and that the front page shows all films (`landing: "hidden"` changes that). Only for some people: `docs/settings.md`. Children, or friends who were not asked: say so. Let them choose the name in the address, better no family name.
-4. The first time: the tool of Cloudflare is downloaded (190 MB). `npm run online -- login` opens their browser. They sign up or sign in there themselves. Never ask for a password or a code, and never type one.
+3. Tell them in plain words: which films (all of them, not only the new one), who can be seen in them, that everybody with a link can open it and pass it on, and that the front page shows all films (`landing: "hidden"` changes that). Only for some people: `docs/online.md`. Children, or friends who were not asked: say so. Let them choose the name in the address, better no family name.
+4. The first time, web hosting or server: `npm run online -- connect` asks for a password, so the user runs it in a terminal window of their own, not you. Set `server` (`apache` for most hosting). Settings on the server itself (`DEPLOY.md`) are done by the user, unless they ask you and say yes to each command. NAS: no connection, only the drive. Do not help to open a NAS to the internet for this; explain why.
+   The first time, Cloudflare: its tool is downloaded (190 MB). `npm run online -- login` opens their browser. They sign up or sign in there themselves. Never ask for a password or a code, and never type one.
 5. Ask: put exactly these films online, at this address? **Wait for a clear yes to that, every time.** A yes from last time, or "looks good" about a film, is not one.
-6. `npm run online -- yes <name>`, later without the name. It must end with "Online and complete". If it says that earlier uploads may still be reachable, tell them, and try again.
+6. `npm run online -- yes <name>` or `yes <place> <address>`, later only `yes`. It must end with "Online and complete". If it says that earlier uploads may still be reachable, tell them, and try again.
 7. Give the address, and the ones of the films from `DEPLOY.md`. Not checked: a real phone.
 
 Offline: `npm run online -- off` says what is deleted. After their yes, `off yes`.

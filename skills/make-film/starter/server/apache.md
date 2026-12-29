@@ -1,5 +1,5 @@
 ## Apache
-Copy the files to the folder of the website that belongs to `{{BASE}}`, on your own server for example `{{UP}}`.
+`npm run online` can copy the files, also to web hosting: `docs/online.md`. By hand: copy them to the folder of the website that belongs to `{{BASE}}`, on your own server for example `{{UP}}`.
 
 The build puts a file `.htaccess` into the folder. It sets the file types, keeps search engines away and lets browsers keep pictures. **Its name starts with a dot, so many programs hide it**: switch on "show hidden files" in the FTP program, or it stays behind.
 
