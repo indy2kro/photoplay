@@ -46,4 +46,4 @@ body.all{font-family:'Alegreya',Georgia,serif;font-style:italic;font-weight:500;
 @media(max-width:640px){.years,.films,.year[data-n="2"] .films,.year[data-n="3"] .films{grid-template-columns:repeat(2,minmax(0,1fr))}.year,.year[data-n="2"],.year[data-n="3"]{grid-column:span 2}.bar{flex-direction:column;align-items:stretch}.view{align-self:flex-start}.meta{font-size:16px;padding-top:10px}.film:hover .poster{transform:none}.pager{gap:6px}.pager a{font-size:22px;padding:11px}}
 @media(prefers-reduced-motion:reduce){.poster,.poster img{transition:none}}
 .all #flag{position:absolute}.all .lang{color:#f3ead6}#flag .lang:focus-visible{outline:3px solid #ffe2a6;outline-offset:2px}
-.all .made{position:static;margin-top:14px;text-shadow:none;opacity:1;font-size:14px}
+.all .made{position:static;transform:none;margin-top:14px;padding:0;background:none;font-size:14px}

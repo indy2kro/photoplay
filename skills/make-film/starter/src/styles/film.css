@@ -24,7 +24,7 @@ picture{display:contents}
 #subs.hard{background:linear-gradient(transparent,rgba(0,0,0,.88) 55%)}
 #subs.dark{background:linear-gradient(transparent,var(--paper) 62%)}#subs.dark p{color:var(--dark);text-shadow:0 0 6px var(--paper),0 0 6px var(--paper),0 0 12px var(--paper)}
 #subs p{color:var(--sub);font-size:clamp(21px,2.300vw,36px);line-height:1.3;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(6vh,28px) 20px max(5vh,24px);text-align:center;z-index:3}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(6vh,28px) 20px max(5vh,34px + env(safe-area-inset-bottom));text-align:center;z-index:3} /* 34px: room for the credit line under the last line */
 #title .kick{font-size:clamp(17px,1.700vw,25px);text-shadow:0 1px 10px #000}
 h1{font:400 min(24vw,25vh)/.84 var(--display),Impact,sans-serif;text-transform:uppercase;margin:auto 0 0;text-shadow:0 .02em .22em rgba(0,0,0,.4)}
 h1 span{display:block;white-space:nowrap;will-change:transform,opacity}
@@ -161,4 +161,5 @@ body.run #flag{display:none}
 h1.fit>div{font-size:min(1em,var(--room,92vw)/var(--w))}
 @media(min-width:900px) and (min-aspect-ratio:1/1){h1.fit{--room:49vw}}
 /* the credit line of the tool */
-.made{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;text-align:center;font:400 13px/1.2 system-ui,sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 4px #000}.made a{color:inherit}
+.made{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom));margin:0;padding:3px 9px 4px;border-radius:9px;background:rgba(15,20,26,.62);white-space:nowrap;font:400 12px/1.2 system-ui,sans-serif;color:#fff}.made a{color:inherit}
+@media(max-height:700px) and (min-aspect-ratio:1/1){#title{padding-bottom:max(5vh,24px)}#title .hint{max-width:calc(100vw - 340px)}.made{left:10px;transform:none}} /* low windows: beside the line under the button, not below it */

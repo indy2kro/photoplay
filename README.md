@@ -50,8 +50,9 @@ Then say **"Make a film from my trip photos"**, or **"Show me the Photoplay exam
 1. **Set up, once.** Who are you, which languages, which tone, what must never be shown.
 2. **Point to the photos and notes.** Claude sorts everything by date, groups the ten photos of the same moment, sets the blurred ones aside, and reads what is known about the trip.
 3. **You choose the story.** Claude suggests three, of different kinds, with the photos it would use. *It stops here and waits for you.*
-4. **Claude makes the film**: grades the photos, cuts people out, draws, writes the music and the lines, tests it on 8 screen sizes, and has it reviewed with fresh eyes before you see it.
-5. **You watch it** and say what to change: "the third joke is too fast", "take out the beach photo", "also in German".
+4. **You approve the plan.** A page on your computer shows every scene: the photo, another one that would fit, the words, and how Claude knows it is true. Swap a photo, change a line. *It waits here too: nothing is made before you say yes.*
+5. **Claude makes the film**: grades the photos, cuts people out, draws, writes the music and the lines, tests it on 8 screen sizes, and has it reviewed with fresh eyes before you see it.
+6. **You watch it** and say what to change: "the third joke is too fast", "take out the beach photo", "also in German".
 
 More about each step, an example of a first evening, and what to do when something does not work: [docs/guide.md](docs/guide.md).
 

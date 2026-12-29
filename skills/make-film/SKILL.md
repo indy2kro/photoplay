@@ -25,7 +25,7 @@ Before the first film, read `references/lessons.md` next to this file: what went
 ## When to ask
 Ask when the answer changes the film and you cannot find it: which photos, who is who, did this happen, which story. Use the question tool with 2 to 4 choices when it exists, put your recommendation first, and send questions together. Do not ask about anything with a sensible default (fonts, colours, order, length): choose, say it, go on. Never send a form.
 
-There are two stops, always: **the story** (step 3) and **the finished film** (step 6).
+There are three stops: **the story** (step 3), **the plan with its photos** (step 4) and **the finished film** (step 7). A photo or a line is quick to change in the plan and slow in the finished film. Only when the user says that you should go on by yourself, leave out the first two: then choose, write the plan and have it reviewed all the same, and show it together with the film.
 
 ## 1. Set up, once per user
 If the current folder has no `photoplay.config.json`:
@@ -49,15 +49,24 @@ Check the last lines of `days.md`. Dates that come from "file" are the day of co
 One message that fits on one screen:
 1. **The highlights** in one line.
 2. **Three ways to tell it**, two sentences each, of different kinds. Read `references/styles.md` next to this file. At least one is a classic one without a narrator. Say which one you recommend, and why it fits this trip.
-3. **The photos** you would use, 12 to 25, as one numbered sheet the user can open (`pick_sheet`), and "anything to leave out?"
+3. **The photos** you think of, 12 to 25, as one numbered sheet the user can open (`pick_sheet`), and "anybody or anything to leave out?" The exact choice comes in the plan.
 4. **Only the facts the story needs**: names for a few numbers, did this happen, may other people in photo 31 be shown. Other people's children: follow `privacy` in the settings; "ask" means ask.
 
 Do not cut out, draw or build anything before the answer.
 
-## 4. Make the parts
-Independent steps can run at the same time.
-1. A plan of the film: one row per scene with photo, big word, lines. In the order of the trip, day by day. One scene is the signature: something people will talk about.
-2. `npm run py -- film_photos <id> 1,2,3` (graded photos), `film_layers <id> 4 5` (people cut out), `film_props <id> 6` (things cut out). **View every cutout**: missing hands, hair and strangers behind are the usual faults. A poor cutout: use the plain photo instead.
+## 4. Plan every scene, then STOP
+1. **Judge the photos first, in large.** `npm run py -- pick_sheet <id> cand 12,15,40`, a few at a time, and wide photos or small faces in the original size. A photo is in when it is sharp, faces are in the light and whole, nobody is too small to recognise on a phone, and everybody looks kind. Note what must be hidden: number plates, house numbers and street signs, name tags, screens, names of companies or hotels on clothes and bags, strangers' children. For every scene look for a second photo of the same moment.
+2. Write `trips/<id>.plan.json` (`docs/film-reference.md`, "The plan"; an example is `example/trips/moon.plan.json` of this skill): one entry per scene with the photo, the second choice, the big word, the lines in every language, how we know that it is true, and what to hide. In the order of the trip, day by day. One scene is the special moment: something people will talk about.
+3. `npm run plan -- <id>` makes the page `work/<id>/plan/index.html` with all of it, and lists what it noticed: a photo used twice, a blurred one, a scene without proof, days out of order, a missing translation. Clear that list, or be able to say why not.
+4. **Have the plan reviewed** with the `review-film` skill ("A plan"), by somebody who did not write it, if you can start a subagent. Correct it.
+5. Show it: the full path of the page to open in a browser, the idea in two sentences, and only the questions that are open. Ask: is this the film, which photos or lines should change? Write the answers into the plan and run it again.
+
+Nothing is cut out, drawn or built before the user says yes to the plan. Then run `npm run plan -- <id> approved`, once: it keeps the plan as it was agreed, and the reviewer of the film compares with it. A small change needs no new round, another story does. If something turns out differently while you make the film (a cutout fails, a word does not fit), correct the plan too, not the approved copy, and name the changes when you show the film: `npm run plan -- <id>` lists them.
+
+## 5. Make the parts
+Independent steps can run at the same time. The plan says which photos.
+1. `npm run py -- film_photos <id> 1,2,3` (graded photos), `film_layers <id> 4 5` (people cut out), `film_props <id> 6` (things cut out). **View every cutout**: missing hands, hair and strangers behind are the usual faults. A poor cutout: use the plain photo instead.
+2. Hide what the plan names under `hide`: `npm run py -- blur ...` changes the photo and its cutout together (`docs/film-reference.md`, "Hide something").
 3. Drawings in `src/art/<id>.mjs`: at least a poster `d1` (main thing in the left third, no faces of real people) and `e1` for the tab icon.
 4. Music: `src/music/<id>.py` with `synth.py`, or a file of the user: `npm run music -- <id> song.mp3 30 90`. A known song may not be published; say so.
 5. Fonts: `npm run font -- "Name" 400`. Check that they have all letters of the languages.
@@ -66,22 +75,22 @@ Independent steps can run at the same time.
 8. A trip with several places: a star map (`docs/film-reference.md`, "The star map"). Round the coordinates, and never put a star on a home or hotel.
 9. `npm run cover -- <id>`.
 
-## 5. Build, check, judge
+## 6. Build, check, judge
 ```bash
 npm run build
 npm run look -- <id> desktop      # and phone: both can run at the same time
 npm run check -- <id>
 ```
-View **both** sheets. The check finds text that is too fast, cut heads, words that leave the screen, and hidden photo data. It cannot see that a photo is dull, that a word covers a face, or that a joke does not match. Then go through the film next to the `best` sheets: is every highlight in it, is this the best photo of it, is everybody shown kindly? After a fix, test only that: `npm run check -- <id>:scene+scene`, `npm run look -- <id> phone changed`. At the end plain `npm run check` must say "All clear".
+View **both** sheets. The check finds text that is too fast, cut heads, words that leave the screen, and hidden photo data. It cannot see that a photo is dull, that a word covers a face, or that a joke does not match. Then go through the film next to the plan and the `best` sheets: is it the film the user said yes to, is every highlight in it, is everybody shown kindly? After a fix, test only that: `npm run check -- <id>:scene+scene`, `npm run look -- <id> phone changed`. At the end plain `npm run check` must say "All clear".
 
 **Then run the `review-film` skill, before the user sees the film.** It is a second look by a reviewer who did not make it: pictures, truth, kindness, privacy, translations. Fix what it calls a Must, and look at those scenes again. Do not say "finished" before.
 
-## 6. Show it, then STOP
+## 7. Show it, then STOP
 ```bash
 npm run movie -- <id>             # movies/<id>.mp4, wide
 npm run movie -- <id> phone       # upright, for phones and stories
 npm run preview                   # in the background: http://localhost:4321/
 ```
-Give the path of the video and the local address. Say what the review found and what you decided about it, and what nobody has checked: how the music sounds, and a real phone. Ask what to change. Changes: use the `change-film` skill.
+Give the path of the video and the local address. Say what is different from the plan, what the review found and what you decided about it, and what nobody has checked: how the music sounds, and a real phone. Ask what to change. Changes: use the `change-film` skill.
 
 When they want to share it: a video in a chat needs no website, so offer that first. For Instagram, Facebook and others: "Share" in the `change-film` skill. For the version to play with, follow "Online" in the `change-film` skill.
