@@ -1,0 +1,18 @@
+# Weekly pull requests for newer versions, one per group. The test workflow makes and checks the example films on each of them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: npm
+    directory: /skills/make-film/starter
+    schedule: { interval: weekly }
+    groups:
+      npm: { patterns: ['*'] }
+  - package-ecosystem: pip
+    directory: /skills/make-film/starter
+    schedule: { interval: weekly }
+    groups:
+      python: { patterns: ['*'] }
