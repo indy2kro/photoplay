@@ -26,7 +26,7 @@ node ../tests/sharing.mjs .
 ```
 `my-films` is ignored by git. It is a copy: carry a change that works back into `starter` or `example`. The last line tests the share button, link previews and the search setting. The two before it test `npm run online`: with a stand-in for Cloudflare, without an account, and with a folder, FTP and SSH on your computer (the last two only if rclone is installed). When you raise the version of wrangler in `scripts/online.mjs`, try it with a real account too: login, yes, yes again, off. For the skills: `claude --plugin-dir .` starts Claude Code with this folder as the plugin, and `claude plugin validate .` checks it.
 
-GitHub runs the same on Windows, macOS and Linux for every pull request. After a merge to `main` it publishes the example films at https://indy2kro.github.io/photoplay/.
+GitHub runs the same on Linux for every pull request. Windows and macOS run on demand, before a new version and when something depends on the system (files, programs, paths): on GitHub under Actions, "test", "Run workflow", with your branch, or `gh workflow run test.yml --ref <branch>`. After a merge to `main` it publishes the example films at https://indy2kro.github.io/photoplay/.
 
 ## Rules
 - It must work on Windows, macOS and Linux: no shell commands in scripts, paths through `path`, programs without a shell.

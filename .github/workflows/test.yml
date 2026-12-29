@@ -1,10 +1,10 @@
-# Makes the two example films on Windows, macOS and Linux, from nothing, and runs every test on them.
+# Makes the two example films from nothing and runs every test on them. Pull requests and main: Linux. Started by hand: Linux, Windows and macOS.
 name: test
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch: # Actions > test > Run workflow, or: gh workflow run test.yml --ref <branch>
 permissions:
   contents: read
 jobs:
@@ -13,10 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     concurrency: # a newer push ends the tests of the older one
-      group: example-${{ github.ref }}-${{ matrix.os }}
+      group: example-${{ github.ref }}-${{ github.event_name }}-${{ matrix.os }}
       cancel-in-progress: true
     timeout-minutes: 45
     steps:
@@ -71,7 +71,7 @@ jobs:
   demo:
     name: Publish the example films
     needs: example
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
