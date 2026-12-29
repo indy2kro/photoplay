@@ -32,7 +32,7 @@ const walk = (d, r = '') => fs.readdirSync(path.join(d, r), { withFileTypes: tru
 const files = () => { const now = json('site-manifest.json')?.files; if (!now || !fs.existsSync(OUT)) stop('There is no website yet. Run npm run build first.'); const has = walk(OUT), extra = has.filter(f => !(f in now) && f !== RULES && path.basename(f) !== '.DS_Store'), gone = Object.keys(now).filter(f => !fs.existsSync(path.join(OUT, f)));
   if (extra.length) stop(`${OUT} has files that the build did not make. Everything in this folder would be public, so move them away first:\n- ${extra.slice(0, 20).join('\n- ')}${extra.length > 20 ? `\n- and ${extra.length - 20} more` : ''}`); if (gone.length) stop(`${gone.length} files are missing in ${OUT}, for example ${gone[0]}. Run npm run build again.`);
   const size = f => fs.statSync(path.join(OUT, f)).size, big = Object.keys(now).filter(f => size(f) > 25 * 1024 ** 2), n = Object.keys(now).length; if (n > 20000) stop(`${n} files. Cloudflare takes 20,000 for free.`); if (big.length) stop(`Cloudflare takes files up to 25 MB. Too big: ${big.join(', ')}`); return { now, n, mb: Object.keys(now).reduce((a, f) => a + size(f), 0) / 1e6 }; };
-const films = async () => Promise.all(fs.readdirSync('src/films').filter(f => f.endsWith('.mjs')).map(async f => (await import(`../src/films/${f}`)).default.pageTitle));
+const films = async () => Promise.all(fs.readdirSync('src/films').filter(f => f.endsWith('.mjs')).map(async f => { const t = (await import(`../src/films/${f}`)).default; return t.locked ? `${t.pageTitle} (opens only with its password, not on the front page)` : t.pageTitle; }));
 const set = (k, v) => { const s = fs.readFileSync(CONF, 'utf8'), at = new RegExp(`("${k}"\\s*:\\s*)"[^"]*"`); fs.writeFileSync(CONF, at.test(s) ? s.replace(at, (_, a) => a + JSON.stringify(v)) : s.replace('{', () => `{\n  "${k}": ${JSON.stringify(v)},`)); conf[k] = v; };
 const build = () => { if (spawnSync(process.execPath, ['scripts/build.mjs'], { stdio: ['ignore', 'ignore', 'inherit'] }).status !== 0) stop('The website could not be built, so nothing was uploaded.'); };
 
@@ -44,7 +44,7 @@ if (what === 'show') { build(); const { now, n, mb } = files(), up = json('uploa
   console.log(`\nWith "yes" these would be public, ${n} files, ${mb.toFixed(0)} MB:\n- ${t.join('\n- ')}`);
   console.log(conf.landing === 'root' ? '\nThe front page shows all of them: who has the address sees every film.' : '\nThe front page is hidden: who gets the link of one film sees that film only.');
   if (conf.search === true) console.log('Search engines may show every film and photo to anybody ("search": true in photoplay.config.json).');
-  console.log('Everybody who has a link can open it and pass it on, without a password. To limit who can open the films: docs/online.md, "Only for some people".');
+  console.log('Everybody who has a link can open it and pass it on, without a password (a link to a film with a password has the password in it). To limit who can open the films: docs/online.md, "Only for some people".');
   if (mine && up) { const add = Object.keys(now).filter(f => up[f] !== now[f]).length, off = Object.keys(up).filter(f => !(f in now)).length; console.log(add || off ? `Since the last upload: ${add} files new or changed, ${off} removed.` : 'Nothing has changed since the last upload.'); } if (!mine) console.log('Which place fits you: docs/online.md');
   console.log(`\nNothing was uploaded. To do it: npm run online -- yes${mine ? '' : ' <name>'}`); process.exit(0); }
 

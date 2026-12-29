@@ -5,7 +5,7 @@ import slugs from '../../slugs.json';
 const info = import.meta.glob('../../build/media/*.json', { eager: true });
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { landing: `${process.env.LANDING || ''}${folder(lang)}`.replace(/\/$/, '') || undefined }, props: { lang } })); }
 const { lang } = Astro.props, ui = UI[lang], words = import.meta.glob('../words/*/*.mjs', { eager: true });
-const trips = Object.values(import.meta.glob('../films/*.mjs', { eager: true })).map((m) => localize(m.default, lang, words[`../words/${lang}/${m.default.id}.mjs`]?.default)).sort((a, b) => b.card.date.localeCompare(a.card.date)) /* newest first */;
+const trips = Object.values(import.meta.glob('../films/*.mjs', { eager: true })).filter((m) => !m.default.locked /* a film with a password is not listed */).map((m) => localize(m.default, lang, words[`../words/${lang}/${m.default.id}.mjs`]?.default)).sort((a, b) => b.card.date.localeCompare(a.card.date)) /* newest first */;
 const base = import.meta.env.BASE_URL, img = (t, n) => { const { media, ver } = info[`../../build/media/${t.id}.json`].default, m = pictures(media, lang)[n], f = m.f || n; return { set: (x) => m.widths.map((w) => `${base}t/${slugs[t.id]}/img/${f}-${w}.${x}?v=${ver} ${w}w`).join(', '), src: `${base}t/${slugs[t.id]}/img/${f}-480.webp?v=${ver}`, w: m.w, h: m.h }; };
 const title = ui.title, here = (l) => `${base}${process.env.LANDING || ''}${folder(l)}`;
 /* films by year, and pages of whole years: a page is full when it has 8 films, so a year is never split */
@@ -26,8 +26,8 @@ const size = '(max-width:640px) 58vw, (max-width:1000px) 40vw, 420px';
 <meta name="description" content={ui.about}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={ui.about}>
-<meta property="og:image" content={new URL(`${base}t/${slugs[trips[0].id]}/cover${folder(lang) && `-${lang}`}.jpg?v=${info[`../../build/media/${trips[0].id}.json`].default.ver}`, Astro.site).href}>
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+{trips[0] && <><meta property="og:image" content={new URL(`${base}t/${slugs[trips[0].id]}/cover${folder(lang) && `-${lang}`}.jpg?v=${info[`../../build/media/${trips[0].id}.json`].default.ver}`, Astro.site).href}>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></>}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="96x96" href={`${base}icon.png`}>
 <link rel="apple-touch-icon" href={`${base}touch.png`}>

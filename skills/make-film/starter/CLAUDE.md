@@ -17,7 +17,7 @@ Short films made from our own photos with Photoplay: real photos, camera moves, 
 - The joke is never on a person.
 - `photos/`, `inbox/`, `work/`, `trips/` and `movies/` stay out of git and off the internet.
 - Nothing goes online by itself. `npm run online -- yes` and `off yes` only after the user saw the list of `npm run online` and said yes to exactly that, each time. Every other upload is done by the user.
-- Never change `slugs.json`: it keeps the addresses of the films.
+- Never change `slugs.json`: it keeps the addresses of the films. `passwords.json` keeps the passwords of films with `locked: true`: never into git, never change one without being asked, the old links stop working.
 - Every font, song or picture from elsewhere gets a line in `CREDITS.md` with its source and licence.
 
 ## Commands

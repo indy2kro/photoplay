@@ -1,7 +1,7 @@
 // Tests the hold button (fx launch) with mouse, touch, keyboard and nobody. Usage: node scripts/launch_check.mjs <url>
 import { chromium } from 'playwright';
 const url = process.argv[2], b = await chromium.launch(), bad = [];
-const go = async (name, opt, act) => { const c = await b.newContext(opt), p = await c.newPage(); p.on('pageerror', e => bad.push(`${name}: ${e.message}`)); await p.goto(url); await p.waitForTimeout(400); await p.click('#start', { force: true }); await p.waitForTimeout(300);
+const go = async (name, opt, act) => { const c = await b.newContext(opt), p = await c.newPage(); p.on('pageerror', e => bad.push(`${name}: ${e.message}`)); await p.goto(url); await p.waitForFunction(() => window.__film); await p.waitForTimeout(400); await p.click('#start', { force: true }); await p.waitForTimeout(300);
   const a = await p.evaluate(() => { const s = __film.film.find(s => s.fx === 'launch'); __film.seek(s.a + 2); return { a: s.a, go: s.go }; }); await p.waitForTimeout(700);
   const now = () => p.evaluate(() => ({ t: __film.t ?? __film.now?.(), label: document.querySelector('.hold').textContent, n: document.querySelector('.cnt').textContent, down: document.querySelector('.hold').classList.contains('down'), paused: document.body.className })), q = await p.locator('.hold').boundingBox();
   await act(p, q, now, a, c, (ok, m) => { if (!ok) bad.push(`${name}: ${m}`); }); await c.close(); console.log(name, 'done'); };
