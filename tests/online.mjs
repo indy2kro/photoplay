@@ -8,7 +8,7 @@ if (process.env.STAND_IN) { // called as wrangler: keeps projects and uploads in
   const [, k, v] = a; if (process.env.CLOUDFLARE_ACCOUNT_ID !== 'acc1') no('no account');
   if (k === 'project' && v === 'create') { if (a[3] === 'taken') no('A project with this name already exists'); if (!a.includes('--force')) no('went to Workers'); s.project = a[3]; save(); console.log(`✨ Successfully created the '${a[3]}' project. It will be available at http://localhost:${process.env.STAND_PORT}/ once you create your first deployment.`); }
   else if (k === 'project' && v === 'delete') { s.project = null; s.ups = []; save(); }
-  else if (k === 'deploy') { if (s.fail) no('upload broken'); if (opt('--project-name') !== s.project) no('no such project'); const id = `up${++s.n}`; fs.cpSync(v, `${D}/${id}`, { recursive: true }); s.ups.unshift(id); save(); fs.appendFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, `${JSON.stringify({ type: 'wrangler-session' })}\n${JSON.stringify({ type: 'pages-deploy', deployment_id: id })}\n`); }
+  else if (k === 'deploy') { if (s.fail) no('upload broken'); if (opt('--project-name') !== s.project) no('no such project'); const id = `up${++s.n}`; fs.cpSync(v, `${D}/${id}`, { recursive: true }); s.ups.unshift(id); save(); if (s.late) no('connection lost'); fs.appendFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, `${JSON.stringify({ type: 'wrangler-session' })}\n${JSON.stringify({ type: 'pages-deploy', deployment_id: id })}\n`); }
   else if (k === 'deployment' && v === 'list') console.log(JSON.stringify(s.ups.map(Id => ({ Id, Deployment: `https://${Id}.example` })), null, 2));
   else if (k === 'deployment' && v === 'delete') { if (s.stuck) no('cannot delete'); if (a[3] === s.ups[0]) no('this one is live'); s.ups = s.ups.filter(u => u !== a[3]); save(); } else no(`unknown: ${a.join(' ')}`);
   process.exit(0);
@@ -36,8 +36,11 @@ try {
   const page = `t/${JSON.parse(fs.readFileSync(f('slugs.json'), 'utf8')).moon}/`, get = async u => (await fetch(H + u)).status, two = conf(), langs = l => fs.writeFileSync(f('photoplay.config.json'), JSON.stringify({ ...conf(), languages: l })); await get(`${page}de/`); await get(`${page}cover-de.jpg`);
   langs(['en']); r = await online(); is('says what changed since the last upload', /[1-9]\d* removed/.test(r.out), r.out); r = await online('yes'); is('what was removed cannot be opened any more', r.code === 0 && await get(`${page}de/`) === 404 && await get(`${page}cover-de.jpg`) === 404 && await get(page) === 200, r.out); is('no rules stay in the folder', !fs.existsSync(f('site/_redirects')));
   r = await online('yes'); is('also after the next upload', r.code === 0 && await get(`${page}cover-de.jpg`) === 404, r.out);
+  /* an upload breaks off after the files are there, then a page is removed, and an old rule file is left over */
+  langs(two.languages); put({ late: true }); r = await online('yes'); put({ late: false }); await get(`${page}cover-de.jpg`); langs(['en']); r = await online('yes'); is('a broken upload is not forgotten', r.code === 0 && await get(`${page}cover-de.jpg`) === 404, r.out);
+  fs.writeFileSync(f('site/_redirects'), `/${page}* /not-found/gone 302\n`);
   langs(two.languages); r = await online('yes'); is('what comes back can be opened', r.code === 0 && await get(`${page}de/`) === 200 && await get(`${page}cover-de.jpg`) === 200, r.out);
-  put({ stuck: true }); r = await online('yes'); is('says so when an earlier upload stays', r.code === 1 && /may still be reachable/.test(r.out) && /up5/.test(r.out), r.out); put({ stuck: false });
+  put({ stuck: true }); r = await online('yes'); is('says so when an earlier upload stays', r.code === 1 && /may still be reachable/.test(r.out) && /up7/.test(r.out), r.out); put({ stuck: false });
   put({ fail: true }); r = await online('yes'); is('a broken upload is said', r.code === 1 && /upload failed/.test(r.out), r.out); put({ fail: false });
   r = await online('yes', 'other'); is('no second website by mistake', r.code === 1 && /already online/.test(r.out), r.out);
   r = await online('off'); is('off asks first', r.code === 0 && /Nothing was deleted/.test(r.out) && st().project === 'demo', r.out);
