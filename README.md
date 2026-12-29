@@ -4,6 +4,8 @@
 
 **[▶ Watch the example films](https://indy2kro.github.io/photoplay/)**, in English or German, on a computer or a phone.
 
+[![Ten seconds of the example film "My First Guests": the Moon, the Earth, the flag and a footprint, each with one big word](docs/film.webp)](https://indy2kro.github.io/photoplay/t/moon/)
+
 You say: *"Make a film of our week in Rome. The photos are in D:/Photos/Rome, the plan is in my Google Drive."*
 
 You get:
@@ -42,6 +44,8 @@ In Claude Code:
 
 Then say **"Make a film from my trip photos"**, or **"Show me the Photoplay examples"** if you want to see something first. Claude creates a folder for your films, installs the tools in it, and asks a few questions.
 
+**New to Claude Code?** It is the program in which Claude can work with the files on your computer. It needs a paid Claude plan (Pro is enough to start) or an API account, the free plan does not include it. [Install it](https://code.claude.com/docs/en/setup), open it in an empty folder, type the two lines above, and from then on you only talk to it.
+
 ## How it goes
 1. **Set up, once.** Who are you, which languages, which tone, what must never be shown.
 2. **Point to the photos and notes.** Claude sorts everything by date, groups the ten photos of the same moment, sets the blurred ones aside, and reads what is known about the trip.
@@ -78,6 +82,7 @@ All settings: [settings.md](skills/make-film/starter/docs/settings.md).
 - **Your originals are never changed.** They are only read.
 - **All photo editing happens on your computer.** No photo goes to an image generator, and no paid service is needed.
 - **Claude does see photos**: the contact sheets and the scenes it looks at are sent to Claude as part of your conversation, like any picture you paste into it. If that is not all right for a photo, keep it out of the folder.
+- **What it runs and downloads**: Node.js and Python scripts on your computer, all readable in this repository. The setup gets their packages from npm and PyPI and a browser from Playwright; the first cutout gets the model that finds people (rembg), and a new font comes from Fontsource. Photos and notes are fetched only from the links and accounts you name. Only if you put films online: the tool of Cloudflare, or rclone for your own server. Usage statistics of the tools are switched off, and nothing reports back to this project.
 - Finished pages contain no camera data and no GPS, and ask search engines to stay away, unless you want to be found. The tests check that.
 - Booking codes, flight numbers, prices and addresses from your notes are not used.
 - Nothing goes online by itself. You send the video, or say "put my films online": Claude shows what would be public and asks first. An unlisted link is not a secret: anybody who gets it can open it.
