@@ -35,6 +35,7 @@ h1 span{display:block;white-space:nowrap;will-change:transform,opacity}
 body.run #ctl{opacity:.85;visibility:visible}
 #ctl button{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
 #ctl svg{width:24px;height:24px;fill:currentColor;display:block;margin:auto}
+#share:not(.ok) .i-ok,#share.ok .i-send{display:none}
 .i-play,.i-off{display:none}.paused .i-play,.mute .i-off{display:block}.paused .i-pause,.mute .i-on{display:none}
 #bar{flex:1;height:44px;display:flex;align-items:center;cursor:pointer}
 #bar{position:relative}#bar:before{content:"";position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.35)}

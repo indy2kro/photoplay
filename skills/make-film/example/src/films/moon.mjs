@@ -3,7 +3,7 @@ import { timed } from '../engine/timing.mjs';
    Photos: NASA, public domain. Drawings: src/art/moon.mjs. Music: src/music/moon.py. Fields: docs/film-reference.md */
 const still = { d: [[.5, .5, 1], [.5, .5, 1]], m: [[.5, .5, 1], [.5, .5, 1]] };
 export default {
-  id: 'moon',
+  id: 'moon', short: ['cover', 'liftoff', 'ladder', 'flag', 'print', 'end'],
   title: ['My First', 'Guests'],
   pageTitle: 'My First Guests',
   description: 'Four and a half billion years without a visit. Then somebody came.',
@@ -29,7 +29,7 @@ export default {
 { type: 'shot', id: 'ladder', dur: 8, hard: 1, x: .6, r: 1268 / 1280, bg: 'p5', fg: 'c5', alt: 'An astronaut climbs down a ladder, seen from behind', tint: '#05060c', keep: { d: [.36, .1, .72, .88], m: [.34, .12, .76, .9] }, cam: { d: [[.5, .55, 1.06], [.5, .55, 1]], m: [[.52, .6, 1.08], [.52, .55, 1]] },
   word: { t: 'Backwards', on: [2, .1], d: [.42, .3, 15], m: [.5, .22, 14] }, tag: ['Guests: 1', 'Guests: 2'], tagOn: [1, .8], say: ['And then a second one was at the door.', 'They both came in backwards.'] },
 { type: 'shot', id: 'hello', dur: 8, x: .6, r: 1216 / 1124, bg: 'p8', fg: 'c8', alt: 'An astronaut in a white suit stands on the grey ground, the photographer mirrored in his visor', tint: '#23242c', keep: { d: [.36, 0, .72, .62], m: [.34, 0, .74, .64] }, cam: { d: [[.53, .3, 1.08], [.53, .3, 1]], m: [[.54, .3, 1.05], [.54, .3, 1]] },
-  word: { t: 'Hello', at: .8, d: [.24, .26, 17], m: [.54, .7, 24] }, tag: ['Guests: 2'], say: ['I said hello.', 'He kept his helmet on. I try not to take it personally.'] },
+  word: { t: 'Hello', at: .8, d: [.24, .26, 17], m: [.54, .66, 20] }, tag: ['Guests: 2'], say: ['I said hello.', 'He kept his helmet on. I try not to take it personally.'] },
 { type: 'shot', id: 'flag', dur: 8, x: .6, r: 1280 / 1266, bg: 'p6', fg: 'c6', alt: 'An astronaut stands beside a flag on the grey ground', tint: '#0b1412', keep: { d: [.24, .2, .78, .68], m: [.24, .2, .78, .7] }, cam: { d: [[.5, .45, 1.1], [.5, .45, 1]], m: [[.5, .45, 1.1], [.5, .45, 1.02]] },
   word: { t: 'No wind', on: [2, .2], d: [.5, .2, 14], m: [.5, .17, 15] }, tag: ['Guests: 2'], say: ['They put up a flag.', 'There is no wind here. I did not want to say anything.'] },
 { type: 'shot', id: 'lawn', dur: 8, x: .6, r: 1, bg: 'p9', alt: 'An astronaut beside instruments on the ground, the lander behind', tint: '#0a0a0c', keep: { d: [.0, .2, .88, .72], m: [.0, .2, .88, .74] }, cam: { d: [[.5, .45, 1], [.5, .45, 1]], m: [[.45, .45, 1.02], [.45, .45, 1]] },

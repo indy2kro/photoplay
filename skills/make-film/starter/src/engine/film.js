@@ -312,6 +312,9 @@ $('#play').onclick = toggle;
 addEventListener('click', e => { if (started && !e.target.closest('button,#ctl,a')) toggle(); });
 $('#snd').onclick = e => { muted = !muted; e.currentTarget.classList.toggle('mute', muted); e.currentTarget.setAttribute('aria-label', muted ? ui.musicOn : ui.musicOff); sound(); };
 const jump = v => { tt = v; lastSet = Math.round(v * PPS); scrollTo(0, lastSet); }, rewind = () => { jump(0); t = 0; setGo(true); }; $('#again').onclick = rewind;
+/* the share menu of the phone or computer, the film waits. Where there is none, the link is copied and the button shows a tick. Only the address of this film, without what a chat or network added to it. Browsers allow both only with https */
+const send = $('#share'); if (send && (navigator.share || navigator.clipboard)) { send.hidden = false; let k; const url = location.origin + location.pathname, say = (ok, l) => { send.classList.toggle('ok', ok); send.setAttribute('aria-label', l); }, copy = async () => { try { await navigator.clipboard.writeText(url); } catch { return; } say(true, ui.copied); clearTimeout(k); k = setTimeout(say, 2600, false, ui.share); };
+  send.onclick = async () => { if (!navigator.share) return copy(); const was = going; if (was) setGo(false); try { await navigator.share({ title: document.title, url }); } catch (e) { if (e.name !== 'AbortError' /* closed without sending */) await copy(); } if (was) setGo(true); }; }
 /* the star map, for films that have one */
 if (trip.places) for (const b of document.querySelectorAll('.tomap')) b.onclick = () => import('./places.js').then(m => m.open({ trip, ui, media, dir, ver, film, going: () => going, setGo, play: v => { jump(v); t = v; setGo(true); } }));
 $('#bar').onclick = e => { const r = $('#bar').getBoundingClientRect(); jump(cl((e.clientX - r.left) / r.width) * LEN); };

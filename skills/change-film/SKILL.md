@@ -1,6 +1,6 @@
 ---
 name: change-film
-description: Use when somebody wants to change a film made with Photoplay, such as "the text is too fast", "remove that photo", "my head is cut off", "another joke here", "different music", "add German", "make it shorter", or asks for the video file again, a phone version, or how to put the films online. Only in a folder with photoplay.config.json.
+description: Use when somebody wants to change a film made with Photoplay, such as "the text is too fast", "remove that photo", "my head is cut off", "another joke here", "different music", "add German", "make it shorter", or asks for the video file again, a phone version, wants a short version or a text for Instagram, Facebook or another network, or asks how to put the films online. Only in a folder with photoplay.config.json.
 ---
 
 # Change a film
@@ -22,6 +22,8 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 | Another default language | The order of `languages`, and `writtenIn` = the language the film files are written in. Then `npm run cover -- <id>` for every film. Only to open in the visitor's language: `openInVisitorsLanguage` |
 | An effect or a look that does not exist yet | `src/engine/own.js`, `src/styles/own.css`, never `film.js` or `film.css` |
 | The newest player and tools | "Update" below |
+| Something for Instagram, Facebook, a chat | "Share" below |
+| Found on Google, or not | `"search"` in `photoplay.config.json`. Before `true`: read "Search engines" in `docs/sharing.md`, tell them that strangers will find every photo of every film, name the children in them, and wait for a yes |
 | Other settings | `docs/settings.md` |
 
 1. Look for the same fault in the other scenes and films too, and correct it there.
@@ -44,6 +46,13 @@ Ask where, if they did not say, with the table "Which one fits me?" in `docs/onl
 7. Give the address, and the ones of the films from `DEPLOY.md`. Not checked: a real phone.
 
 Offline: `npm run online -- off` says what is deleted. After their yes, `off yes`.
+
+## Share
+You make the file and the text, the user posts them. Never log in to an account or post for them. Formats and advice: `docs/sharing.md`.
+1. Who will see it? A family chat: the `phone` video. A public post or a story: a short cut.
+2. Short cut: put the best scenes into `short` in the film file (30 to 60 seconds, `cover` first, `end` last). Leave out jokes that need a missing scene. Children or friends in it, and a public post: say who can be seen, and offer a cut without them.
+3. `npm run movie -- <id> phone --short`, or `post --short`. View the sheet it makes. If it names scenes that do not fit 4:5, move the word (`m`) or leave the scene out.
+4. Write the text in the language and tone of the film: one or two sentences with the idea of the film, and at most three hashtags. No surnames, children's names, home, hotel or "we are away now". First names only if they want them. For the link: Instagram does not make it tappable in a post.
 
 ## Update
 A project has its own copy of the player, tools and tests; `.photoplay.json` says of which version. When the plugin is newer (`version` in its `.claude-plugin/plugin.json`), say so and offer it, but not in the middle of other work:

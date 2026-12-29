@@ -23,9 +23,11 @@ All in `photoplay.config.json`. Everything has a default that works, and Claude 
 | `server` | `"static"` | `"apache"` (most shared hosting: adds an `.htaccess`), `"nginx"` (its configuration appears in `DEPLOY.md`), `"netlify"`, `"cloudflare"` (add a `_headers` file) |
 | `serverRoot` | `""` | The web root on your own server, such as `/var/www/example.org` (used if empty). A folder in `baseUrl` is added to it. Only for the texts in `DEPLOY.md` |
 | `landing` | `"root"` | `"root"` = the front page with all films is at the main address. `"hidden"` = the main address is blank, and the front page has a long address like the films. The films then have no "All films" button, so who gets one film does not find the others |
+| `share` | `true` | `false` removes the share button of the films |
+| `search` | `false` | `true` = Google and others may show every film and photo to anybody. Read ["Search engines"](sharing.md#search-engines) first |
 | `outputDir` | `"site"` | Another folder for the finished website, for example one that is synced to the host. The build never touches files there that it did not make |
 
-Which place fits you, and how to get there: [`online.md`](online.md).
+Which place fits you, and how to get there: [`online.md`](online.md). Posting films on Instagram and others: [`sharing.md`](sharing.md).
 
 ## Languages
 Buttons and menus are ready in English, German, French, Spanish, Italian, Portuguese, Dutch, Polish and Romanian. `pt-br` uses the words of `pt`. For another language, Claude adds an entry to `src/engine/ui.mjs`.
