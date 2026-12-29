@@ -9,7 +9,7 @@ You do not have to. `npm run movie -- <film>` makes a video file that you can se
 
 {{WHO}} The addresses of the films stay the same after every build (`slugs.json` keeps them, so do not delete that file).
 
-**"Unlisted" is not "secret".** Anybody who has a link can open it and pass it on. For photos that must stay private, use a host with a password, or send the video file only.
+**"Unlisted" is not "secret".** Anybody who has a link can open it and pass it on. For photos that must stay private, give the film a password (`locked: true` in the film file, `docs/sharing.md`), use a host with a password, or send the video file only.
 
 ## What to upload
 Only what is **inside** `{{OUT}}`. It is a plain static website, it needs no program on the server.

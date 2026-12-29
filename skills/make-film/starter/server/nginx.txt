@@ -18,7 +18,7 @@ server {
     }
 
     # Pictures, music, fonts, scripts: keep for 30 days
-    location ~* ^{{MOUNT_RE}}.*\.(avif|webp|jpg|mp3|woff2|js|css)$ {
+    location ~* ^{{MOUNT_RE}}.*\.(avif|webp|jpg|mp3|woff2|js|css|bin)$ {
         types {
             image/avif avif;
             image/webp webp;
@@ -27,6 +27,7 @@ server {
             font/woff2 woff2;
             text/javascript js;
             text/css css;
+            application/octet-stream bin;
         }
         try_files $uri =404;
         add_header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex" always;

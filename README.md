@@ -86,7 +86,7 @@ All settings: [settings.md](skills/make-film/starter/docs/settings.md).
 - **What it runs and downloads**: Node.js and Python scripts on your computer, all readable in this repository. The setup gets their packages from npm and PyPI and a browser from Playwright; the first cutout gets the model that finds people (rembg), and a new font comes from Fontsource. Photos and notes are fetched only from the links and accounts you name. Only if you put films online: the tool of Cloudflare, or rclone for your own server. Usage statistics of the tools are switched off, and nothing reports back to this project.
 - Finished pages contain no camera data and no GPS, and ask search engines to stay away, unless you want to be found. The tests check that.
 - Booking codes, flight numbers, prices and addresses from your notes are not used.
-- Nothing goes online by itself. You send the video, or say "put my films online": Claude shows what would be public and asks first. An unlisted link is not a secret: anybody who gets it can open it.
+- Nothing goes online by itself. You send the video, or say "put my films online": Claude shows what would be public and asks first. An unlisted link is not a secret: anybody who gets it can open it. A film can have a password: then its photos, music and texts are encrypted.
 
 ## "Made with Photoplay"
 The front page and the covers carry this one small line, so that others can find the tool. It claims nothing: your films are yours. To remove it, set `"madeWith": false` in `photoplay.config.json`, or ask Claude to.

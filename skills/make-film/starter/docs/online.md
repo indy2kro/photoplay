@@ -61,6 +61,10 @@ The connection is always encrypted. A host that only has old FTP without encrypt
 **From outside your home:** do not open the NAS to the internet for this. A NAS with all your private files is a favourite target. Send the video, take Cloudflare for the films, or use the VPN of the NAS for your own family.
 
 ## Only for some people
-Without more, everybody who has a link can open it. Cloudflare can ask for an email address first, and let in only those on your list (free for up to 50 people). It is set up by hand: in the dashboard under "Workers & Pages", your project, Settings, "Enable access policy", then [these steps](https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain), so that the main address is protected too and not only the previews. Put the email addresses of your people into the policy. Try it in a private browser window: the film must not open. Links then have no preview picture in chats. For the most private films, send only the video.
+Without more, everybody who has a link can open it.
+
+**The easy way, on every host:** a password for one film, [a film with a password](sharing.md#a-film-with-a-password).
+
+**To say who may come in, and to take it back:** Cloudflare can ask for an email address first, and let in only those on your list (free for up to 50 people). It is set up by hand: in the dashboard under "Workers & Pages", your project, Settings, "Enable access policy", then [these steps](https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain), so that the main address is protected too and not only the previews. Put the email addresses of your people into the policy. Try it in a private browser window: the film must not open. Links then have no preview picture in chats. For the most private films, send only the video.
 
 On Apache or nginx a password for the folder does the same: search for "basic auth" of your server or your hosting panel ("password protected directory"). `npm run online` then cannot check the result, and says so.

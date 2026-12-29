@@ -62,6 +62,8 @@ jobs:
         run: node tests/server.mjs films
       - name: Test sharing, link previews and the search setting
         run: node tests/sharing.mjs films
+      - name: Test a film with a password
+        run: node tests/lock.mjs films
       - name: Record a video
         run: npm run movie -- moon --quick
         working-directory: films

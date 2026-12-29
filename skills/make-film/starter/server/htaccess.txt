@@ -13,7 +13,7 @@
     Header set X-Content-Type-Options "nosniff"
     # Pages: always look for a newer version. Pictures, music, fonts, scripts: keep for 30 days
     Header set Cache-Control "no-cache"
-    <FilesMatch "\.(avif|webp|jpg|mp3|woff2|js|css)$">
+    <FilesMatch "\.(avif|webp|jpg|mp3|woff2|js|css|bin)$">
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
 </IfModule>

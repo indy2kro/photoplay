@@ -5,6 +5,7 @@
 /trips/
 /movies/
 /TODO.md
+/passwords.json
 
 # Tools and generated output
 node_modules/

@@ -62,4 +62,6 @@ A project has its own copy of the player, tools and tests; `.photoplay.json` say
 
 A wish that holds for all films ("never show the hotel") goes into `photoplay.config.json`, under `privacy` or `tone`.
 
+**A password for one film** ("only for my colleagues", "not on the front page"): `locked: true` in the film file, build, and give them the link with `#p=` from the end of the build. What it protects and what not: `docs/sharing.md`, "A film with a password". The film was online before? Its old files must be deleted on the server.
+
 Never change or delete `slugs.json`: links that were sent would stop working. Never touch the original photos. Never upload anything, except with "Online" above and after their yes.

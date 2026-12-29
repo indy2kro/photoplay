@@ -1,6 +1,6 @@
 /* The player: turns a film file (src/films/<id>.mjs) into a film that plays in the browser. Shared by all films. */
 import makeExtras from './extras.js'; import makeOwn from './own.js';
-const { trip, media, dir, ver, home, ui } = JSON.parse(document.getElementById('trip').textContent);
+const { trip, media, dir, ver, home, ui } = JSON.parse(document.getElementById('trip').textContent), lock = window.__lock; /* only in a film with a password (unlock.js) */
 const $ = (s, r = document) => r.querySelector(s), RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PPS = 150, cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const io = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3, seg = (t, a, b, e = io) => e(cl((t - a) / (b - a)));
@@ -10,7 +10,12 @@ let vw = innerWidth, vh = innerHeight, tall = vh > vw, small = vw < 900, px = 0,
 const pic = (n, cls, par, alt = '') => { const p = el('picture', '', par), so = el('source', '', p), i = el('img', cls, p); so.type = 'image/avif'; i.dataset.n = n; i.alt = alt; i.decoding = 'async'; return i; };
 function fill(i) { const n = i.dataset.n, m = media[n], N = m.f || n, set = x => m.widths.map(w => `${dir}img/${N}-${w}.${x}?v=${ver} ${w}w`).join(', ');
   const size = i.dataset.big ? '(max-width: 900px) 1000px, 200vw' : n[0] === 'e' ? '(max-width: 900px) 200px, 40vw' : m.h > m.w ? '(max-width: 900px) 320px, max(60vw, 75vh)' : '(max-width: 900px) 480px, max(100vw, 133vh)', so = i.previousSibling;
+  if (lock) return unlock(i, N, m, size);
   so.sizes = i.sizes = size; so.srcset = set('avif'); i.srcset = set('webp'); i.src = `${dir}img/${N}-${m.widths[Math.min(1, m.widths.length - 1)]}.webp?v=${ver}`; i.decode().catch(() => {}); }
+/* A film with a password: the files are encrypted, so the browser cannot choose one by itself. `wait` = not decrypted yet, the film stands still */
+const ruler = lock && el('div', '', document.body); if (ruler) ruler.style.cssText = 'position:fixed;visibility:hidden;height:0';
+async function unlock(i, N, m, size) { const [a, b] = size.replace(/^\(.*?\) /, '').split(/, (?=\d|max)/); ruler.style.width = vw <= 900 ? a : b; const need = ruler.offsetWidth * Math.min(3, devicePixelRatio || 1) * .85, w = m.widths.find(w => w >= need) || m.widths.at(-1); i.wait = true;
+  for (const x of ['avif', 'webp']) try { i.src = await lock.url(`img/${N}-${w}.${x}`); await i.decode(); break; } catch (e) { if (x === 'webp') console.warn('No picture:', N, e.message); } i.wait = false; }
 /* A photo to cut pieces from. Browsers give the size of a responsive picture in screen units but cut in pixels of the file, so it is copied once, whole, to a canvas of a known size */
 function flat(i) { if (i.flatOf === i.currentSrc) return i.flat; const w = Math.min(1600, +i.currentSrc.match(/-(\d+)\.\w+(?:\?|$)/)?.[1] || i.naturalWidth), c = i.flat = document.createElement('canvas'); c.width = w; c.height = Math.round(w * i.naturalHeight / i.naturalWidth); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.flatOf = i.currentSrc; return c; }
 const pick = o => (tall && o.m) || o.d;
@@ -285,13 +290,13 @@ function render() {
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
   if (started) { const y = scrollY; if (Math.abs(y - lastSet) > 2) { tt = cl(y / PPS, 0, LEN); lastSet = y; hold = now + 500; } // the visitor scrolled: follow, then carry on
-    if (going && !touch && now > hold) { const wait = film.some(s => tt >= s.a - 2 && tt < s.b + .1 && s.in && [...s.el.querySelectorAll('img')].some(i => !i.complete)); if (!wait) tt = Math.min(LEN, tt + dt); lastSet = Math.round(tt * PPS); if (Math.abs(lastSet - y) >= 1) scrollTo(0, lastSet); if (tt >= LEN) setGo(false); } }
+    if (going && !touch && now > hold) { const wait = film.some(s => tt >= s.a - 2 && tt < s.b + .1 && s.in && [...s.el.querySelectorAll('img')].some(i => !i.complete || i.wait)); if (!wait) tt = Math.min(LEN, tt + dt); lastSet = Math.round(tt * PPS); if (Math.abs(lastSet - y) >= 1) scrollTo(0, lastSet); if (tt >= LEN) setGo(false); } }
   t += (tt - t) * (RM ? 1 : Math.min(1, dt * (going ? 14 : 8))); if (Math.abs(tt - t) < .002) t = tt;
   render(); requestAnimationFrame(frame);
 }
 /* Music */
 let ac, gain, muted = false; const { start: M0, loop: LOOP } = trip.music;
-async function music() { try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const b = await ac.decodeAudioData(await (await fetch(`${dir}music.mp3?v=${ver}`)).arrayBuffer()), s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = M0; s.loopEnd = M0 + LOOP; gain = ac.createGain(); gain.gain.value = 0; s.connect(gain).connect(ac.destination); s.start(0, M0); sound(); } catch (e) { console.warn('No music:', e.message); } }
+async function music() { try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const b = await ac.decodeAudioData(await (await fetch(lock ? await lock.url('music.mp3') : `${dir}music.mp3?v=${ver}`)).arrayBuffer()), s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = M0; s.loopEnd = M0 + LOOP; gain = ac.createGain(); gain.gain.value = 0; s.connect(gain).connect(ac.destination); s.start(0, M0); sound(); } catch (e) { console.warn('No music:', e.message); } }
 let rest; // music plays only while the film plays; it fades out, then stops where it was
 function sound() { if (!gain) return; clearTimeout(rest); const on = going && !document.hidden, end = tt >= LEN - .05; if (on) ac.resume(); gain.gain.setTargetAtTime(on && !muted ? .7 : 0, ac.currentTime, on ? .25 : end ? 1.2 : .08); if (!on) rest = setTimeout(() => ac.suspend(), end ? 5000 : 400); }
 /* mission control beep, and the engines */
@@ -307,13 +312,13 @@ function thud() { if (!ac || muted || ac.state !== 'running') return; const n = 
 function crash() { if (!ac || muted || ac.state !== 'running') return; const n = ac.sampleRate * .7, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), hits = [0, .03, .07, .12, .19, .27, .38]; for (let i = 0; i < n; i++) { const s = i / ac.sampleRate; for (const h of hits) if (s > h) d[i] += ((Math.random() * 2 - 1) * .5 + Math.sin((s - h) * (9000 + h * 21000))) * Math.exp(-(s - h) * 55) * (1 - h * 2); }
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'highpass'; f.frequency.value = 700; g.gain.value = .3; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); }
 const flash = $('#flash'); function toggle() { if (tt >= LEN - .05) return rewind(); setGo(!going); flash.className = going ? 'go' : 'paused'; void flash.offsetWidth; flash.classList.add('show'); }
-$('#start').onclick = () => { if (started) return; started = true; const s = film.find(s => location.hash === `#s=${s.id}`); if (s) history.replaceState(null, '', location.pathname); tt = t = s ? s.a + (s.x || 0) + .05 : 0; scrollTo(0, lastSet = Math.round(tt * PPS)); body.classList.remove('wait'); body.classList.add('run'); setGo(true); music(); $('#play').focus({ preventScroll: true }); };
+$('#start').onclick = () => { if (started) return; started = true; const h = location.hash, q = new URLSearchParams(h.slice(1)).get('s'), s = film.find(s => s.id === q || h === `#s=${s.id}` /* links from before the names were encoded */); if (s) history.replaceState(null, '', location.pathname + (lock?.hash || '')); tt = t = s ? s.a + (s.x || 0) + .05 : 0; scrollTo(0, lastSet = Math.round(tt * PPS)); body.classList.remove('wait'); body.classList.add('run'); setGo(true); music(); $('#play').focus({ preventScroll: true }); };
 $('#play').onclick = toggle;
 addEventListener('click', e => { if (started && !e.target.closest('button,#ctl,a')) toggle(); });
 $('#snd').onclick = e => { muted = !muted; e.currentTarget.classList.toggle('mute', muted); e.currentTarget.setAttribute('aria-label', muted ? ui.musicOn : ui.musicOff); sound(); };
 const jump = v => { tt = v; lastSet = Math.round(v * PPS); scrollTo(0, lastSet); }, rewind = () => { jump(0); t = 0; setGo(true); }; $('#again').onclick = rewind;
 /* the share menu of the phone or computer, the film waits. Where there is none, the link is copied and the button shows a tick. Only the address of this film, without what a chat or network added to it. Browsers allow both only with https */
-const send = $('#share'); if (send && (navigator.share || navigator.clipboard)) { send.hidden = false; let k; const url = location.origin + location.pathname, say = (ok, l) => { send.classList.toggle('ok', ok); send.setAttribute('aria-label', l); }, copy = async () => { try { await navigator.clipboard.writeText(url); } catch { return; } say(true, ui.copied); clearTimeout(k); k = setTimeout(say, 2600, false, ui.share); };
+const send = $('#share'); if (send && (navigator.share || navigator.clipboard)) { send.hidden = false; let k; const url = location.origin + location.pathname + (lock?.hash || '') /* the password goes along, or the link would not open */, say = (ok, l) => { send.classList.toggle('ok', ok); send.setAttribute('aria-label', l); }, copy = async () => { try { await navigator.clipboard.writeText(url); } catch { return; } say(true, ui.copied); clearTimeout(k); k = setTimeout(say, 2600, false, ui.share); };
   send.onclick = async () => { if (!navigator.share) return copy(); const was = going; if (was) setGo(false); try { await navigator.share({ title: document.title, url }); } catch (e) { if (e.name !== 'AbortError' /* closed without sending */) await copy(); } if (was) setGo(true); }; }
 /* the star map, for films that have one */
 if (trip.places) for (const b of document.querySelectorAll('.tomap')) b.onclick = () => import('./places.js').then(m => m.open({ trip, ui, media, dir, ver, film, going: () => going, setGo, play: v => { jump(v); t = v; setGo(true); } }));
@@ -323,6 +328,6 @@ addEventListener('keydown', e => { if (started && e.key === ' ' && e.target.tagN
 document.addEventListener('visibilitychange', () => { prev = performance.now(); sound(); });
 if (matchMedia('(hover:hover)').matches && !RM) addEventListener('pointermove', e => { px = e.clientX / vw * 2 - 1; py = e.clientY / vh * 2 - 1; });
 /* the language link changes the page and goes on at the same scene (src/components/Languages.astro) */
-window.__here = () => started && tt < END.a ? `#s=${film.findLast(s => tt >= s.a + (s.x || 0)).id}` : '';
+window.__here = () => { const s = started && tt < END.a ? `s=${encodeURIComponent(film.findLast(s => tt >= s.a + (s.x || 0)).id)}` : ''; return lock ? lock.hash + (s && `&${s}`) : s && `#${s}`; };
 window.__film = { film, LEN, time: () => tt, going: () => going, play: v => { jump(v); t = v; setGo(true); }, seek: v => { setGo(false); jump(v); t = v; }, at: v => { t = tt = v; render(); }, music: () => ac && [ac.state, +gain.gain.value.toFixed(2)] };
 requestAnimationFrame(frame);

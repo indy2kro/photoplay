@@ -20,6 +20,18 @@ A link in a chat or a post shows a picture, the title and one sentence. All of t
 
 Every film has a **share button** in the bar at the bottom, beside the one for the sound. On a phone it opens the usual menu, elsewhere it copies the link. It needs an address with https. `"share": false` in `photoplay.config.json` removes it. Without the button people can still copy the address.
 
+## A film with a password
+`locked: true` in the film file (`src/films/<id>.mjs`), then `npm run build`. The link is then `https://example.org/t/<film>/#p=<password>`. It is in `DEPLOY.md` and at the end of the build. Who opens the address without the last part is asked for the password.
+
+- **The password** is in `passwords.json`. The build makes one up. You may write your own, at least 8 characters: a long one, because anybody can download the encrypted film and try passwords on it as often as they like. Keep a copy of that file, it is not in git.
+- **What it protects:** texts, title, pictures and music are encrypted, also on the server. Whoever runs the server, or guesses the address of a photo, sees nothing. The part after `#` is never sent to the server, so it is not in its logs either.
+- **What it does not protect:** somebody with the link can pass it on, and save the photos. The names of the files, their number and size, and the code and styles of your own effects (`own.js`, `own.css`) are not secret. The address starts with the `id` of the film: choose a harmless one.
+- The film is not on the front page and has no "All films" button. A chat shows no preview, only "This film is private".
+- The share button sends the link with the password.
+- **To shut somebody out:** delete the line of the film in `passwords.json`, build, upload, and send the new link to the others. What somebody saved before stays with them.
+- It needs an address with https (or `localhost`).
+- **The film was online without a password before?** Delete the old files on the server: `DEPLOY.md` lists them, `npm run live` checks it.
+
 ## Before you post
 A post is not a family chat: strangers see it, it can be copied, and deleting it does not bring the copies back.
 - Ask everybody who can be seen. For children, ask both parents, and think about whether the child will like it in ten years. A cut without the children is often just as nice: say so to Claude.

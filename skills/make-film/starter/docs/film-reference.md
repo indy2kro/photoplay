@@ -25,6 +25,7 @@ One film is one file, `src/films/<id>.mjs`. Text is written in the first languag
 | `theme.look` | `word` and `pop` (big word and its shadow), `btn`, `btnText`, `h1: [phone, wide]` size of the title, `weight` of the text font, `cover: [css of the picture, of the title, of the line]`, `poster` (`d1`), `icon` (`e1`), `iconBg` |
 | `card` | Poster on the front page: `place`, `when`, `date` (sorts and groups by year), `by`, `bg`, `fg`, `title` (CSS), `art` = list of [picture, CSS]. Drawn, no people |
 | `places` | The star map, optional |
+| `locked` | `true` = the film opens only with its password, `...#p=<password>`, and is not on the front page. [How it works](sharing.md#a-film-with-a-password) |
 | `scenes` | `timed([ ... ])` |
 
 ## The plan

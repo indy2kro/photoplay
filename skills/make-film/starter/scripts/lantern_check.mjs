@@ -1,7 +1,7 @@
 // Tests a lantern scene: found by mouse, found by finger, found by nobody, and a tap still pauses. Usage: node scripts/lantern_check.mjs <address>   (npm run preview must run)
 import { chromium } from 'playwright';
 const url = process.argv[2], b = await chromium.launch(), bad = [];
-const open = async o => { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', e => bad.push(e.message)); await p.goto(url); await p.click('#start', { force: true }); await p.evaluate(() => { const s = __film.film.find(s => s.fx === 'lantern'); __film.seek(s.a + 1.3); }); await p.waitForTimeout(700); await p.click('#play', { force: true });
+const open = async o => { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', e => bad.push(e.message)); await p.goto(url); await p.waitForFunction(() => window.__film); await p.click('#start', { force: true }); await p.evaluate(() => { const s = __film.film.find(s => s.fx === 'lantern'); __film.seek(s.a + 1.3); }); await p.waitForTimeout(700); await p.click('#play', { force: true });
   await p.waitForFunction(() => { const s = __film.film.find(s => s.fx === 'lantern'); return [...s.el.querySelectorAll('img')].every(i => i.complete && i.naturalWidth); }); return p; };
 const time = p => p.evaluate(() => { const s = __film.film.find(s => s.fx === 'lantern'); return scrollY / 150 - s.a - s.go; }), target = p => p.evaluate(() => { const s = __film.film.find(s => s.fx === 'lantern'), F = s.F; return [F.X + s.spot[0] * F.w, F.Y + s.spot[1] * F.h]; });
 const say = (n, ok, v) => { console.log(`${ok ? 'ok  ' : 'BAD '} ${n}: ${v.toFixed(2)} s after the find`); if (!ok) bad.push(n); };
