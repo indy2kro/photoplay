@@ -102,6 +102,9 @@ jobs:
       - name: Give the films short addresses that stay the same (real films get unlisted ones)
         run: echo '{ "moon":"moon", "apollo":"apollo", "_all":"films" }' > slugs.json
         working-directory: films
+      - name: Let search engines find this page (it has public domain photos only, real films stay hidden)
+        run: node -e "const fs = require('fs'), f = 'photoplay.config.json', c = JSON.parse(fs.readFileSync(f)); fs.writeFileSync(f, JSON.stringify({ ...c, search: true }, null, 2))"
+        working-directory: films
       - name: Install system libraries for the browser
         run: npx --yes playwright install-deps chromium
       - name: Set up the tools
