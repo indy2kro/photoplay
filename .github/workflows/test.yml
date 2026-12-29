@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   example:
+    name: Example films (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -16,20 +17,29 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24 }
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '3.13' }
-      - run: node skills/make-film/scripts/start.mjs films --example
-      - if: runner.os == 'Linux'
+      - name: Create the example project
+        run: node skills/make-film/scripts/start.mjs films --example
+      - name: Install system libraries for the browser (Linux)
+        if: runner.os == 'Linux'
         run: npx --yes playwright install-deps chromium
-      - run: npm run setup
+      - name: Set up the tools
+        run: npm run setup
         working-directory: films
-      - run: npm run example
+      - name: Make the example films
+        run: npm run example
         working-directory: films
-      - run: npm run check
+      - name: Test the films
+        run: npm run check
         working-directory: films
-      - run: npm run movie -- moon --quick
+      - name: Record a video
+        run: npm run movie -- moon --quick
         working-directory: films
