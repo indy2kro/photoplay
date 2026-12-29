@@ -11,7 +11,7 @@
 
 Say it to Claude in your own words: "put my films on my web hosting", "copy them to the NAS". Claude shows what would be public and asks before every upload. The commands below do the same.
 
-Everybody who has a link can open it and pass it on. The pages ask search engines to stay away, but that is a request, not a lock. "Only for some people" is at the end.
+Everybody who has a link can open it and pass it on. The pages ask search engines to stay away, but that is a request, not a lock. Posting on Instagram, Facebook and others: [`sharing.md`](sharing.md). "Only for some people" is at the end.
 
 | Command | |
 |---|---|

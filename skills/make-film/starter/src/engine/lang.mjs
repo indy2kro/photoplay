@@ -10,6 +10,8 @@ for (const l of LANGS) if (!WORDS[l]) throw new Error(`No words for the language
 export const UI = Object.fromEntries(LANGS.map(l => [l, { ...WORDS[l], ...conf.site?.[l] }]));
 /* every word that the player or an own effect asks for (ui.done) must exist, else a button is silently empty */
 for (const f of ['film', 'extras', 'places', 'own']) if (fs.existsSync(`src/engine/${f}.js`)) for (const [, k] of fs.readFileSync(`src/engine/${f}.js`, 'utf8').matchAll(/\bui\.(\w+)/g)) for (const l of LANGS) if (!(k in UI[l])) throw new Error(`src/engine/${f}.js uses the word "${k}", which "${l}" does not have: add it under site.${l} in photoplay.config.json`);
+/* "search": true = search engines may show the films. og:locale wants a country as well: de_DE */
+export const SEARCH = conf.search === true, locale = l => l === 'pt' ? 'pt_PT' : (m => `${m.language}_${m.region}`)(new Intl.Locale(l).maximize());
 /* the folder of the site on its server, / or for example /films/. The local preview and the tests use the same one */
 export const MOUNT = new URL(process.env.SITE_URL || conf.baseUrl).pathname;
 /* a film in one language: 'rome' = the first language, 'rome/de' = German */

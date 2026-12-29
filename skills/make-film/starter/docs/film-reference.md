@@ -143,10 +143,10 @@ Drawings with lettering: `say({ en: 'Home', de: 'Zuhause' })` and their names as
 - `npm run build` makes only what is different and names the scenes that may look different. `-- --all` starts from nothing.
 - `npm run look -- <id>[/language] [desktop|phone|sideways|laptop] [scene,scene | changed]`.
 - `npm run check [-- <id> | <id>/de | <id>:<scene>+<scene> | --list | --all]` remembers what passed and tests only what a change can have broken. New code for one film belongs in its own effect or scene type, and new styles under `.t-<id>`: then other films are not tested again.
-- `npm run movie -- <id>[/language] [desktop|phone] [--quick]` writes `movies/<id>.mp4`. Sounds of single effects are not in the video.
+- `npm run movie -- <id>[/language] [desktop|phone|post] [--short] [--quick]` writes `movies/<id>.mp4`. `post` is 4:5 and names scenes that do not fit this shape. `--short` shows only the scenes in `short: ['cover', 'tower', 'end']` of the film file: 30 to 60 seconds, starting with `cover`, best photos and best joke, no line that needs a scene that is left out. Sounds of single effects are not in the video.
 
 What the check enforces:
 - A line stays at least 2.8 s, or 1.4 s + 0.36 s per word.
 - `keep` areas, big words and lines stay inside the screen at 8 sizes, and labels do not cover them.
 - Under 3 MB before Start, under 10 MB for a film, no outside requests, alt text everywhere.
-- A tap pauses film and music. No hidden photo data, no local paths, `noindex` on every page.
+- A tap pauses film and music. No hidden photo data, no local paths, `noindex` on every page (unless `search` is `true`).

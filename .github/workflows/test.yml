@@ -58,8 +58,13 @@ jobs:
           echo "$RUNNER_TEMP/rclone" >> "$GITHUB_PATH"
       - name: Test web hosting, a server, a NAS and the zip
         run: node tests/server.mjs films
+      - name: Test sharing, link previews and the search setting
+        run: node tests/sharing.mjs films
       - name: Record a video
         run: npm run movie -- moon --quick
+        working-directory: films
+      - name: Record a short video for a post
+        run: npm run movie -- moon post --short --quick
         working-directory: films
 
   # After a merge to main, and only when all tests passed: the example films go to https://indy2kro.github.io/photoplay/

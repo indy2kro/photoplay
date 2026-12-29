@@ -1,0 +1,13 @@
+---
+/* What search engines and link previews read, the same for films and the front page. Search engines are asked to stay away unless "search" is true in photoplay.config.json. */
+import { LANGS, UI, SEARCH, DEFAULT, locale } from '../engine/lang.mjs';
+const { lang, page } = Astro.props, abs = (l) => new URL(page(l), Astro.site).href;
+---
+<meta name="robots" content={SEARCH ? 'index,follow,max-image-preview:large' : 'noindex,nofollow,noarchive,noimageindex'}>
+{SEARCH && <link rel="canonical" href={abs(lang)}>}
+{SEARCH && LANGS.length > 1 && [...LANGS.map((l) => [l, l]), ['x-default', DEFAULT]].map(([h, l]) => <link rel="alternate" hreflang={h} href={abs(l)}>)}
+<meta property="og:type" content="website">
+<meta property="og:url" content={abs(lang)}>
+<meta property="og:site_name" content={UI[lang].title}>
+<meta property="og:locale" content={locale(lang)}>
+{LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={locale(l)}>)}

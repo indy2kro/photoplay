@@ -43,6 +43,7 @@ if (what === 'show') { build(); const { now, n, mb } = files(), up = json('uploa
   console.log(`${mine ? `Online: ${conf.baseUrl}` : local ? 'Not online yet.' : `The settings have the address ${conf.baseUrl}, but this command did not put the films there.`}`);
   console.log(`\nWith "yes" these would be public, ${n} files, ${mb.toFixed(0)} MB:\n- ${t.join('\n- ')}`);
   console.log(conf.landing === 'root' ? '\nThe front page shows all of them: who has the address sees every film.' : '\nThe front page is hidden: who gets the link of one film sees that film only.');
+  if (conf.search === true) console.log('Search engines may show every film and photo to anybody ("search": true in photoplay.config.json).');
   console.log('Everybody who has a link can open it and pass it on, without a password. To limit who can open the films: docs/online.md, "Only for some people".');
   if (mine && up) { const add = Object.keys(now).filter(f => up[f] !== now[f]).length, off = Object.keys(up).filter(f => !(f in now)).length; console.log(add || off ? `Since the last upload: ${add} files new or changed, ${off} removed.` : 'Nothing has changed since the last upload.'); } if (!mine) console.log('Which place fits you: docs/online.md');
   console.log(`\nNothing was uploaded. To do it: npm run online -- yes${mine ? '' : ' <name>'}`); process.exit(0); }

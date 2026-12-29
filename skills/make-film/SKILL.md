@@ -84,4 +84,4 @@ npm run preview                   # in the background: http://localhost:4321/
 ```
 Give the path of the video and the local address. Say what the review found and what you decided about it, and what nobody has checked: how the music sounds, and a real phone. Ask what to change. Changes: use the `change-film` skill.
 
-When they want to share it: a video in a chat needs no website, so offer that first. For the version to play with, follow "Online" in the `change-film` skill.
+When they want to share it: a video in a chat needs no website, so offer that first. For Instagram, Facebook and others: "Share" in the `change-film` skill. For the version to play with, follow "Online" in the `change-film` skill.

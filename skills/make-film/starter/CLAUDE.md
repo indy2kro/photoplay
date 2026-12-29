@@ -30,7 +30,7 @@ Short films made from our own photos with Photoplay: real photos, camera moves, 
 | `npm run build` | The website, in `site/` |
 | `npm run look -- <id> [desktop or phone]` | A sheet with a picture of every scene |
 | `npm run check` | Tests what changed |
-| `npm run movie -- <id> [phone]` | The video file, in `movies/` |
+| `npm run movie -- <id> [phone\|post] [--short]` | The video file, in `movies/`. For posts: `docs/sharing.md` |
 | `npm run preview` | http://localhost:4321/ |
 | `npm run online` | Shows what would be public. `-- login`, `-- connect`, `-- yes ...`, `-- zip`, `-- off`: `docs/online.md` |
 

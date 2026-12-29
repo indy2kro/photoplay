@@ -88,6 +88,11 @@ Everybody who has the link can open it and pass it on. Search engines are asked 
 
 You have web hosting, a server or a NAS already? "Put my films on my web hosting". [Which one fits me?](../skills/make-film/starter/docs/online.md) compares them all.
 
+## Posting it
+Say **"Make something for Instagram"** or "Write a post about it". Claude picks the best scenes for a short video, upright or 4:5, and writes the text. You post it yourself. Every film also has a share button in the bar at the bottom. What fits where, and what to think about first, above all with children: [Sharing a film](../skills/make-film/starter/docs/sharing.md).
+
+Search engines are asked to stay away. If you *want* to be found, for example with a travel blog, say "Let Google find my films".
+
 ## New versions
 In Claude Code: `/plugin marketplace update photoplay`. That renews what Claude knows. Your folder keeps the player it has, so finished films do not change behind your back. To get the new player and tools there too, say **"Update my Photoplay folder"**. Your films, texts, settings and own effects stay, and Claude checks the films afterwards.
 
