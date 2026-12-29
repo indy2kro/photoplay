@@ -1,5 +1,5 @@
 /* The player: turns a film file (src/films/<id>.mjs) into a film that plays in the browser. Shared by all films. */
-import makeExtras from './extras.js';
+import makeExtras from './extras.js'; import makeOwn from './own.js';
 const { trip, media, dir, ver, home, ui } = JSON.parse(document.getElementById('trip').textContent);
 const $ = (s, r = document) => r.querySelector(s), RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PPS = 150, cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -213,7 +213,10 @@ function noise(L, shape, freq, q = 1, type = 'bandpass', vol = .3) { if (!ac || 
 const EXTRA = makeExtras({ el, pic, cl, mix, io, out, seg, over, act, put, thud, snap, tone, pickS: pick, jump: v => jump(v), env: () => ({ vw, vh, tall, RM, going }),
   pour: () => noise(1.4, (u, s) => Math.sin(u * Math.PI) * (.6 + .4 * Math.sin(s * 47) * Math.sin(s * 31)), 900, .8, 'bandpass', .32), drop: () => blup(520, .8), brush: () => noise(1.6, u => Math.sin(u * Math.PI) * (.35 + .65 * Math.abs(Math.sin(u * 14))), 2400, .7, 'bandpass', .2), shutter: () => noise(.13, (u, s) => Math.exp(-s * 120) + .8 * (s > .07) * Math.exp(-(s - .07) * 140), 2600, .6, 'bandpass', .5) });
 Object.assign(FX, EXTRA.FX);
-const TYPES = { shot, ...EXTRA.TYPES,
+/* effects and scene types of this project only: src/engine/own.js */
+const OWN = makeOwn({ el, pic, cl, mix, io, out, seg, over, act, put, thud, snap, tone, noise, pick, ui, data: trip.data, jump: v => jump(v), goTo: id => __film.play(film.find(s => s.id === id).a + .02), env: () => ({ vw, vh, tall, RM, going }) });
+Object.assign(FX, OWN.FX);
+const TYPES = { shot, ...EXTRA.TYPES, ...OWN.TYPES,
   /* a mosaic behind the title; its tiles then fall away and show the scene below (give that scene x and cut) */
   mosaic: o => ({ ...o, over: 1, build(s) { s.classList.add('mos'); this.i = pic(o.img, 'mo', s, o.alt); this.c = el('canvas', '', s); this.g = this.c.getContext('2d'); },
     draw(t, T) { const S = tall ? Math.min(vw * 1.3, vh * .74) : vh * 1.04, z = 1 + (RM ? 0 : .1 * io(cl(t / o.fall))), x = vw * (tall ? .5 : .29 + .21 * io(cl(t / 1.6))) + px * -6, y = vh * (tall ? .37 : .5) + py * -4, f = t - o.fall, i = this.i.style; this.el.style.background = f > 0 ? `rgba(0,0,0,0)` : ''; if (RM) { i.cssText = `width:${S}px;left:${x - S / 2}px;top:${y - S / 2}px;opacity:${1 - seg(t, o.fall, T)}`; return; }

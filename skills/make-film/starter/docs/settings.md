@@ -5,6 +5,7 @@ All in `photoplay.config.json`. Everything has a default that works, and Claude 
 | Setting | Default | Choices |
 |---|---|---|
 | `languages` | `["en"]` | One or more language codes. **The first one is the default**: film files are written in it, and it has the plain address. `["es", "en"]` = Spanish, with English as a second language. With one language there is no language switch |
+| `writtenIn` | the first language | The language the film files are written in, if it is not the first one. `"languages": ["ro", "en"], "writtenIn": "en"` = visitors see Romanian first, but the texts in `src/films` are English and `src/words/ro` has the Romanian. The easy way to change the default language later |
 | `openInVisitorsLanguage` | `false` | `true` = the first visit opens in the language of the browser, if the site has it. `false` = always the first language, until somebody switches. A choice is remembered in both cases |
 | `readingTime` | `1` | How long lines stay up. `1.3` = 30% longer, good for children, for older people, and for films in a language that is not everybody's first |
 | `people` | `[]` | Who is in the films, spelled right: `["Ana", "João (8)"]` |
@@ -13,7 +14,7 @@ All in `photoplay.config.json`. Everything has a default that works, and Claude 
 | `privacy.neverShow` | `[]` | `["the house", "Grandpa in swimming trunks", "car plates"]` |
 | `privacy.photosOfOtherPeoplesChildren` | `"ask"` | `"never"`, `"allowed"` |
 | `madeWith` | `true` | `false` removes the small line "Made with Photoplay" |
-| `site` | `{}` | Texts per language: `{ "en": { "title": "The Lopez Trips", "head": ["Our trips.", "The films."], "about": "...", "foot": "..." } }`, and any other word of `src/engine/ui.mjs` |
+| `site` | `{}` | Texts per language: `{ "en": { "title": "The Lopez Trips", "head": ["Our trips.", "The films."], "about": "...", "foot": "..." } }`, and any other word of `src/engine/ui.mjs`. `flag`: an `<svg>` that stands before the letters of that language on the language switch |
 
 ## Going online
 | Setting | Default | Choices |

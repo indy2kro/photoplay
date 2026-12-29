@@ -1,5 +1,5 @@
 ---
-import '../../styles/film.css'; import Languages from '../../components/Languages.astro'; import MadeWith from '../../components/MadeWith.astro'; import Remember from '../../components/Remember.astro';
+import '../../styles/film.css'; import '../../styles/own.css'; import Languages from '../../components/Languages.astro'; import MadeWith from '../../components/MadeWith.astro'; import Remember from '../../components/Remember.astro';
 import { conf, LANGS, UI, folder, localize, pictures } from '../../engine/lang.mjs'; import { coverTitle } from '../../../scripts/width.mjs';
 const fonts = import.meta.glob('../../fonts/*-latin-[4789]00-normal.woff2', { eager: true, query: '?url', import: 'default' });
 import slugs from '../../../slugs.json';
@@ -13,7 +13,7 @@ const { id, lang } = Astro.props, ui = UI[lang], film = films.find((t) => t.id =
 const { media: all, ver } = info[`../../../build/media/${trip.id}.json`].default, media = pictures(all, lang);
 const dir = `${import.meta.env.BASE_URL}t/${slugs[trip.id]}/`, page = (l) => dir + folder(l), abs = (p) => new URL(p, Astro.site).href, T = trip.theme, L = T.look;
 const displayFont = Object.entries(fonts).find(([f]) => f.includes(`${T.display.toLowerCase().replaceAll(' ', '-')}-latin-${L?.heavy || ''}`))[1];
-const data = JSON.stringify({ trip: { scenes: trip.scenes, places: trip.places, music: { start: trip.music.start, loop: trip.music.loop } }, media, dir, ver, ui, home: conf.landing === 'root' ? `${import.meta.env.BASE_URL}${folder(lang)}` : '' /* a hidden front page stays hidden: who gets one film must not find the others */ }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ trip: { scenes: trip.scenes, places: trip.places, data: trip.data, music: { start: trip.music.start, loop: trip.music.loop } }, media, dir, ver, ui, home: conf.landing === 'root' ? `${import.meta.env.BASE_URL}${folder(lang)}` : '' /* a hidden front page stays hidden: who gets one film must not find the others */ }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang} style={`--display:'${T.display}';--text:'${T.text}';--ink:${T.ink};--sub:${T.sub};--paper:${T.paper};--dark:${T.dark};--accent:${T.accent}${L ? `;--wc:${L.word || T.sub};--pop:${L.pop};--btn:${L.btn};--btnt:${L.btnText || T.ink};--h:${L.h1[0]};--hw:${L.h1[1]};--tw:${L.weight || 700}${L.heavy ? `;--dw:${L.heavy}` : ""}${L.first ? `;--hf:${L.first}em` : ""}` : ''}`}>

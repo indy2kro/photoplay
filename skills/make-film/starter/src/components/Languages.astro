@@ -1,6 +1,6 @@
 ---
-/* Links to the same page in the other languages. The choice is remembered, and a film goes on at the same scene. Shows nothing when the site has one language. */
+/* Links to the same page in the other languages. The choice is remembered, and a film goes on at the same scene. Shows nothing when the site has one language. A small picture (`flag`: an <svg> in the words of a language, see docs/settings.md) stands before the letters. */
 import { LANGS, UI } from '../engine/lang.mjs';
 const { lang, page } = Astro.props;
 ---
-{LANGS.filter((l) => l !== lang).map((l) => <a class="lang" href={page(l)} hreflang={l} lang={l} data-lang={l} aria-label={UI[l].switchLabel} title={UI[l].switchLabel}><span>{l.toUpperCase()}</span></a>)}
+{LANGS.filter((l) => l !== lang).map((l) => <a class="lang" href={page(l)} hreflang={l} lang={l} data-lang={l} aria-label={UI[l].switchLabel} title={UI[l].switchLabel}>{UI[l].flag && <Fragment set:html={UI[l].flag} />}<span>{l.toUpperCase()}</span></a>)}

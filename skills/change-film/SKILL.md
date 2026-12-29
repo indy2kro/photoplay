@@ -18,7 +18,9 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 | "Made with Photoplay" gone | `"madeWith": false` in `photoplay.config.json` |
 | The address of the site, or another host | `baseUrl` and `server` (`static`, `apache`, `nginx`, `netlify`, `cloudflare`) in `photoplay.config.json`, then build |
 | Everything is too fast | `readingTime` in `photoplay.config.json`, not single lines |
-| Another default language | The order of `languages`. The film files are written in the first one, so their texts and the files in `src/words` must be swapped too. Only to open in the visitor's language: `openInVisitorsLanguage` |
+| Another default language | The order of `languages`, and `writtenIn` = the language the film files are written in. Then `npm run cover -- <id>` for every film. Only to open in the visitor's language: `openInVisitorsLanguage` |
+| An effect or a look that does not exist yet | `src/engine/own.js`, `src/styles/own.css`, never `film.js` or `film.css` |
+| The newest player and tools | "Update" below |
 | Other settings | `docs/settings.md` |
 
 1. Look for the same fault in the other scenes and films too, and correct it there.
@@ -27,6 +29,12 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 4. Then plain `npm run check`. It tests only what the change can have broken. More than a few words or one photo changed, or something in the player: run the `review-film` skill too.
 5. Make the video again if they have one: `npm run movie -- <id>` (and `phone`).
 6. Say what changed. If the film is online, `DEPLOY.md` lists what to upload **and what to delete there**: a removed photo stays reachable until its file is deleted.
+
+## Update
+A project has its own copy of the player, tools and tests; `.photoplay.json` says of which version. When the plugin is newer (`version` in its `.claude-plugin/plugin.json`), say so and offer it, but not in the middle of other work:
+1. `node <folder of this plugin>/skills/make-film/scripts/start.mjs <folder of the project> --update`. Films, words, settings, fonts, `own.js` and `own.css` stay.
+2. Files that were changed by hand are kept and listed, with the new version in `build/update`. Compare each and carry over what is new, or move the change to `own.js` / `own.css`.
+3. `npm run setup`, `npm run build`, `npm run check`, and view a few scenes: finished films must look as before.
 
 A wish that holds for all films ("never show the hotel") goes into `photoplay.config.json`, under `privacy` or `tone`.
 

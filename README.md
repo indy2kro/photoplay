@@ -49,7 +49,7 @@ Then say **"Make a film from my trip photos"**, or **"Show me the Photoplay exam
 4. **Claude makes the film**: grades the photos, cuts people out, draws, writes the music and the lines, tests it on 8 screen sizes, and has it reviewed with fresh eyes before you see it.
 5. **You watch it** and say what to change: "the third joke is too fast", "take out the beach photo", "also in German".
 
-More about each step, with examples of what to say: [docs/guide.md](docs/guide.md).
+More about each step, an example of a first evening, and what to do when something does not work: [docs/guide.md](docs/guide.md).
 
 ## Where photos and notes can be
 | | Photos | Notes |
@@ -99,6 +99,7 @@ The front page and the covers carry this one small line, so that others can find
 | `skills/make-film/starter` | What is copied into your folder: player, photo tools, tests |
 | `skills/make-film/example` | The two example films, with sources |
 | `docs/guide.md` | The guide for people |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to try a change, and the rules |
 
 To make the examples yourself, without Claude:
 ```bash

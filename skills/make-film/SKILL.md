@@ -30,8 +30,10 @@ There are two stops, always: **the story** (step 3) and **the finished film** (s
 ## 1. Set up, once per user
 If the current folder has no `photoplay.config.json`:
 1. Ask for a folder (suggest `our-films` here), and whether they want to see the two example films first.
-2. `node <folder of this skill>/scripts/start.mjs <folder> [--example]`, then in that folder `npm run setup`. It needs Node.js 24.2 or newer and about 1.5 GB, and installs only inside the folder, except the browser of Playwright. The first cutout downloads a model of 170 MB, also into the folder. Usage statistics of the tools are switched off. Tell the user before you start it. Example: `npm run example` builds both films, then `npm run preview`.
+2. `node <folder of this skill>/scripts/start.mjs <folder> [--example]`, then in that folder `npm run setup`. It needs Node.js 24.2 or newer and about 2 GB, and installs only inside the folder, except the browser of Playwright. The first cutout downloads a model of 170 MB, also into the folder. Usage statistics of the tools are switched off. Tell the user before you start it. Example: `npm run example` builds both films, then `npm run preview`.
 3. Ask, in one go: who is in the family or group (names, spelling with all accents, who is a child), the **language or languages and which one is the default** (English only, unless they say so or write to you in another language: then suggest that one), the tone, and anything that may never be shown or named. Write it into `photoplay.config.json`. All other settings have good defaults (`docs/settings.md`): mention only those that fit what they said, such as `readingTime` for small children or grandparents. Mention that the first page carries a small "Made with Photoplay" line and that `"madeWith": false` removes it.
+
+If there is a project and `.photoplay.json` in it is older than this plugin, offer the update first (`change-film`, "Update").
 
 ## 2. Collect the photos and what is known
 Read `docs/sources.md` in the project. Ask where the photos are if you do not know. Then:

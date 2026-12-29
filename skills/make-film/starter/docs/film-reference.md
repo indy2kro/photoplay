@@ -87,6 +87,8 @@ Each scene has a `type`, a unique `id` and `dur` (seconds, at least). Positions 
 
 The exact fields of a type stand where it is built, in `src/engine/film.js` and `extras.js`.
 
+**Something that no type or effect does:** write it in `src/engine/own.js`, and its styles in `src/styles/own.css`. An update of Photoplay never touches these two. Do not change `film.js`, `extras.js` or `film.css`: they come with the plugin, and a changed file no longer gets its updates. `data` in a film file is free data for such an effect. A film whose styles are all in `own.css` has `theme.own: { weight, upper, second }` instead of `theme.look`: weight of the title font, title in capitals, size of the second title line (1 = as large as the first).
+
 ## Effects
 `fx` on a `shot`. Effects with a button share these fields: `tap` (label), `more` (label after the first tap, `#` = how many are left), `show` (second the button appears), `go` (when it happens by itself), `spot: { d, m }` (place on the screen). **A film never waits for a tap**, and the video has none.
 

@@ -153,6 +153,7 @@ h1{pointer-events:none}#start{position:relative;z-index:1}
 /* languages: links in the corner of the cover and of the front page, and at the end of the control bar */
 .lang{display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;color:#fff;text-decoration:none;font:600 14px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.04em;cursor:pointer}
 #flag{display:flex;gap:6px;position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));z-index:5}
+.lang svg{display:block;width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 1px 5px rgba(0,0,0,.45)}#ctl .lang svg{width:26px;height:17.33px}#ctl .lang svg+span{display:none}
 #flag .lang{padding:0 11px;height:36px;margin:4px 0;border-radius:99px;background:rgba(10,14,16,.62)}#flag .lang:hover{background:rgba(10,14,16,.85)}
 body.run #flag{display:none}
 /* the cover title never leaves the window: --w = its widest line in em (scripts/width.mjs), --room = the width it may take */
