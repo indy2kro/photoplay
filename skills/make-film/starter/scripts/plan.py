@@ -1,6 +1,7 @@
-"""The plan of a film as a page to look through and approve, before anything is made. Usage: npm run plan -- <id>
-Reads trips/<id>.plan.json (docs/film-reference.md, "The plan"), writes work/<id>/plan/index.html. Local only: it is never part of the website."""
-import json, re, sys
+"""The plan of a film as a page to look through and approve, before anything is made. Usage: npm run plan -- <id> [approved]
+Reads trips/<id>.plan.json (docs/film-reference.md, "The plan"), writes work/<id>/plan/index.html. Local only: it is never part of the website.
+"approved" keeps the plan as the user said yes to it (trips/<id>.plan.approved.json). From then on the page lists what is different."""
+import json, shutil, sys
 from html import escape
 from pathlib import Path
 import pillow_heif
@@ -15,8 +16,8 @@ section{display:grid;grid-template-columns:34px minmax(0,1.25fr) minmax(0,1fr) 1
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("Usage: npm run plan -- <id>")
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["approved"]):
+        sys.exit("Usage: npm run plan -- <id> [approved]")
     id = film_id(sys.argv[1]); work = folder(id); file = Path("trips") / f"{id}.plan.json"
     if not file.exists():
         sys.exit(f'{file.as_posix()} is missing. How to write it: docs/film-reference.md, "The plan"')
@@ -42,9 +43,10 @@ def main():
         v = v.get(lang) if isinstance(v, dict) else v if lang == first else None
         return [str(x) for x in v if isinstance(x, str)] if isinstance(v, list) else [v] if v else []
 
-    out = work / "plan"; out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("p*.jpg"):  # numbers can change when photos are added
-        old.unlink()
+    final, out, before = work / "plan", work / "plan.new", work / "plan.old"  # the page of the last run stays whole until the new one is ready
+    for d in (out, before):
+        shutil.rmtree(d, ignore_errors=True)
+    out.mkdir(parents=True, exist_ok=True)
 
     def picture(n, size):
         name = f"p{n}-{size}.jpg"
@@ -72,23 +74,36 @@ def main():
             if last and day < last[0]:
                 look.append(f"{name}: {day} comes after {last[1]} ({last[0]}). A film follows the trip")
             last = max(last or (day, name), (day, name), key=lambda x: x[0])
-        if lines[first] and main_ and not s.get("proof"):
+        if any(lines.values()) and not s.get("proof"):
             look.append(f"{name}: no proof. Which photo or answer shows that this is true?")
-        look += [f"{name}: nothing in {l} yet" for l in order[1:] if (lines[first] and not lines[l]) or (words[first] and not words[l])]
-        title = f'<h2>{escape(" ".join(words[first]))} <i>{escape(" · ".join(" ".join(words[l]) for l in order[1:] if words[l]))}</i></h2>' if words[first] else ""
+        look += [f"{name}: nothing in {l} yet" for l in order if (any(lines.values()) and not lines[l]) or (any(words.values()) and not words[l])]
+        title = f'<h2>{escape(" ".join(words[first]))} <i>{escape(" · ".join(" ".join(words[l]) for l in order[1:] if words[l]))}</i></h2>' if any(words.values()) else ""
         big = "".join(picture(n, 760) for n in main_) + (f'<div class="draw">{escape(s["drawing"])}</div>' if s.get("drawing") else "")
         said = "".join(f'<p lang="{escape(l)}" class="{"say" if l == first else "more"}">{"<br>".join(map(escape, lines[l]))}</p>' for l in order if lines[l])
         notes = "".join(f'<p class="{c}">{t}: {escape(str(s[k]))}</p>' for k, c, t in (("proof", "why", "How we know"), ("hide", "hide", "To hide"), ("note", "more", "Note")) if s.get(k))
         small = f'<b>Instead?</b>{"".join(picture(n, 240) for n in other)}' if other else ""
         rows.append(f'<section><div class="n">{i}</div><div>{big}</div><div>{"<span class=star>The special moment</span>" if s.get("special") else ""}{title}{said}{notes}<small>{escape(name)}</small></div><div class="alt">{small}</div></section>')
     if wrong:
+        shutil.rmtree(out, ignore_errors=True)
         sys.exit("The plan has mistakes:\n- " + "\n- ".join(wrong))
     if not any(s.get("special") for s in scenes):
         look.append('no scene is marked "special": what will people talk about?')
+    yes, differ = Path("trips") / f"{id}.plan.approved.json", []
+    if sys.argv[2:]:
+        shutil.copyfile(file, yes)
+    elif yes.exists():  # what the user said yes to, against the plan as it is now
+        was, now = ({s.get("id") or f"scene {i}": s for i, s in enumerate(p.get("scenes") or [], 1)} for p in (json.loads(yes.read_text(encoding="utf-8-sig")), plan))
+        differ = [f"{n}: new scene" for n in now if n not in was] + [f"{n}: scene is gone" for n in was if n not in now]
+        differ += [f"{n}: {k} was {json.dumps(was[n].get(k), ensure_ascii=False)}" for n in now if n in was for k in ("photo", "drawing", "word", "say") if was[n].get(k) != now[n].get(k)]
+        if [n for n in was if n in now] != [n for n in now if n in was]:
+            differ.append("the scenes are in another order")
     box = lambda kind, head, items: f'<div class="box {kind}"><b>{head}</b><ul>{"".join(f"<li>{escape(x)}</li>" for x in items)}</ul></div>' if items else ""
     title, about = escape(plan.get("title") or id), "<br>".join(escape(plan[k]) for k in ("idea", "look") if plan.get(k))
-    (out / "index.html").write_text(f'<!doctype html><html lang="{escape(first)}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>{title}: plan</title><style>{CSS}</style><h1>{title}</h1><p>{escape(plan.get("when") or "")} · {len(scenes)} scenes</p><p>{about}</p>{box("ask", "Questions for you", plan.get("ask") or [])}{box("look", "Still to look at", look)}{"".join(rows)}</html>\n', encoding="utf-8")
-    print(f"{len(scenes)} scenes, {len(used)} photos: {(out / 'index.html').resolve()}" + ("\nStill to look at:\n- " + "\n- ".join(look) if look else ""))
+    (out / "index.html").write_text(f'<!doctype html><html lang="{escape(first)}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>{title}: plan</title><style>{CSS}</style><h1>{title}</h1><p>{escape(plan.get("when") or "")} · {len(scenes)} scenes</p><p>{about}</p>{box("ask", "Questions for you", plan.get("ask") or [])}{box("look", "Different from the approved plan", differ)}{box("look", "Still to look at", look)}{"".join(rows)}</html>\n', encoding="utf-8")
+    if final.exists():
+        final.rename(before)
+    out.rename(final); shutil.rmtree(before, ignore_errors=True)
+    print(f"{len(scenes)} scenes, {len(used)} photos: {(final / 'index.html').resolve()}" + (f"\nKept as approved: {yes.as_posix()}" if sys.argv[2:] else "") + ("\nDifferent from the approved plan:\n- " + "\n- ".join(differ) if differ else "") + ("\nStill to look at:\n- " + "\n- ".join(look) if look else ""))
 
 
 if __name__ == "__main__":

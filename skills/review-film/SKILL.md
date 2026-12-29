@@ -53,7 +53,7 @@ Open the sheets of **both** screens and every language. They show one or two mom
 ## 3. Is it true, is it kind, is it private?
 Go through all texts of the film file, also `alt`, `card`, `places` and the other languages.
 The facts are in the notes that `trips/<id>.json` lists, in `inbox/<id>/facts.md`, `work/<id>/days.md` and the answers of the user.
-- **As agreed:** is it the film of `trips/<id>.plan.json`, if there is one? Other photos or lines than the user said yes to are named in the report.
+- **As agreed:** is it the film the user said yes to, `trips/<id>.plan.approved.json`, if there is one? `npm run plan -- <id>` lists where the plan was changed since. Compare the film itself with the approved plan too: other photos or lines are named in the report.
 - **True:** for each claim, which photo or which answer of the user shows it? A number from general knowledge needs a source in `CREDITS.md`, or it goes. A plan is not enough. Names, places and dates spelled right, with all accents?
 - **Kind:** would the person in the picture laugh too? Nothing on bodies, looks, fear, tears, or a child who looks silly.
 - **Private:** no booking codes, prices, addresses, hotel names with dates, licence plates, name tags, documents or screens that can be read in a photo. Strangers' children? `neverShow` and the other wishes in `photoplay.config.json`?

@@ -56,7 +56,7 @@ Before a film is made, `trips/<id>.plan.json` says what it will be. `npm run pla
 | `sharp` | `true` when you looked at the photo in large and it is sharp enough, although the tool says it may be blurred |
 | `any_order` | `true` when this scene is out of the order of the days on purpose |
 
-It stops when a photo does not exist. It points out a photo that is used twice or may be blurred, a scene without proof, days out of order, and missing translations. Crops from `work/<id>/crops.json` are shown, all other repairs come later.
+It stops when a photo does not exist. It points out a photo that is used twice or may be blurred, a scene without proof, days out of order, and missing languages. After the user said yes, `npm run plan -- <id> approved` keeps that plan as `trips/<id>.plan.approved.json`; from then on the page and the command list every scene, photo, word and line that is different from it. Crops from `work/<id>/crops.json` are shown, all other repairs come later.
 
 ## Picture names
 The number is the photo's `n` in `work/<id>/index.json`, also printed on the sheets.

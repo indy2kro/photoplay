@@ -43,7 +43,7 @@ Photoplay was taken from a real project: one family, 25 trips, films of one to f
 | Drawing hidden by the cutout on phones | `front: 1` |
 | Short word becomes huge in another language | A smaller size for that language in `scenes` of the translation |
 | Group on the end card sits too low and covers the credits, sideways phones first | The cutout has an empty border. Crop the file to its edges, and `tight` = its real width / height |
-| Button text in a language is longer and touches the word | `stay: 1` on the word, or its own `m` position in `scenes` of the translation |
+| Button text in a language is longer and touches the word | `stay: 1` on the word together with its own position (`d` for wide windows, `m` for phones: without one the word is hidden), or its own `m` position in `scenes` of the translation |
 | Black scene, no error | An effect overwrote a field that belongs to the player: `a`, `b`, `el`, `c`, `w`, `F`, `K` |
 | Fits on the computer, not on the phone | Both sheets, every time |
 

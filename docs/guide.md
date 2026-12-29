@@ -37,6 +37,10 @@
 >
 > **You:** Three times! And take the other photo of the bridge.
 >
+> **Claude:** Both are changed, the page is new. Shall I make the film like this?
+>
+> **You:** Yes.
+>
 > **Claude** works for a while: cuts people out, draws a tram, writes the music and the lines, tests, reviews. Then: `movies/lisbon.mp4` and http://localhost:4321/. What should change?
 >
 > **You:** The rain joke is too fast. And also in Portuguese, for Tia Rosa.

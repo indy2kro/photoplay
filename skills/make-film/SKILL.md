@@ -61,7 +61,7 @@ Do not cut out, draw or build anything before the answer.
 4. **Have the plan reviewed** with the `review-film` skill ("A plan"), by somebody who did not write it, if you can start a subagent. Correct it.
 5. Show it: the full path of the page to open in a browser, the idea in two sentences, and only the questions that are open. Ask: is this the film, which photos or lines should change? Write the answers into the plan and run it again.
 
-Nothing is cut out, drawn or built before the user says yes to the plan. A small change needs no new round, another story does. If something turns out differently while you make the film (a cutout fails, a word does not fit), correct the plan too, and name the changes when you show the film.
+Nothing is cut out, drawn or built before the user says yes to the plan. Then run `npm run plan -- <id> approved`, once: it keeps the plan as it was agreed, and the reviewer of the film compares with it. A small change needs no new round, another story does. If something turns out differently while you make the film (a cutout fails, a word does not fit), correct the plan too, not the approved copy, and name the changes when you show the film: `npm run plan -- <id>` lists them.
 
 ## 5. Make the parts
 Independent steps can run at the same time. The plan says which photos.
