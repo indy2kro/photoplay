@@ -19,7 +19,7 @@
 | The video | "Give me the video, upright, for the phone" |
 | Settings | "The films should be in Portuguese first, and in English", "everything a bit slower, for Grandma" |
 | A second look | "Review the film before I send it" |
-| Online | "How do I put this on the internet, only for the family?" |
+| Online | "Put my films online", "Bring the website up to date", "Take it offline", "Only for the family" |
 
 ## What a first evening looks like
 > **You:** Make a film of our week in Lisbon. The photos are in D:/Photos/Lisbon.
@@ -73,6 +73,18 @@ our-films/
 `photos/`, `trips/`, `inbox/`, `work/` and `movies/` stay out of git. If you keep the folder on GitHub, make the repository **private** all the same: the film texts have names in them, and `slugs.json` has the addresses of your films.
 
 Originals can stay where they are. Once a film is finished, `inbox/` can go. Keep `work/<trip>/masters` if you may want to change the film later.
+
+## Putting it online
+**A chat is enough for most people:** send the video from `movies/`. No website, no account.
+
+For the version with buttons and maps, say **"Put my films online"**. You need a free account at Cloudflare, a large company that hosts websites; no bank card.
+1. Claude shows which films would be public, and asks for a name for the address, such as `our-trips`.
+2. A page of Cloudflare opens in your browser. Sign up or sign in there. Claude does not see your password.
+3. Claude asks once more, uploads, and tests the result. You get a link such as `https://our-trips.pages.dev/`.
+
+Everybody who has the link can open it and pass it on. Search engines are asked to stay away. Before you send it around, ask the friends who can be seen, and think twice about children. "Only for the family" is possible too: people then need an email address from your list.
+
+"Bring the website up to date" replaces the old version, "Take it offline" deletes it.
 
 ## New versions
 In Claude Code: `/plugin marketplace update photoplay`. That renews what Claude knows. Your folder keeps the player it has, so finished films do not change behind your back. To get the new player and tools there too, say **"Update my Photoplay folder"**. Your films, texts, settings and own effects stay, and Claude checks the films afterwards.

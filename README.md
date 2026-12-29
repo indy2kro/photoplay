@@ -69,7 +69,7 @@ English only, one front page and a small credit line are the start. You can choo
 - **Languages**: one or several, and which one is the default. Buttons are ready in nine languages, others can be added. Visitors can switch, or land in the language of their browser.
 - **Reading time**: longer for children, older viewers, or a second language.
 - **Tone and privacy**: how funny, which names, what is never shown.
-- **Where it lives**: a video only, shared hosting (Apache), your own nginx, Netlify, Cloudflare, or any host for static files.
+- **Where it lives**: a video only, a free website at Cloudflare that Claude sets up with you, shared hosting (Apache), your own nginx, Netlify, or any host for static files.
 
 All settings: [settings.md](skills/make-film/starter/docs/settings.md).
 
@@ -79,7 +79,7 @@ All settings: [settings.md](skills/make-film/starter/docs/settings.md).
 - **Claude does see photos**: the contact sheets and the scenes it looks at are sent to Claude as part of your conversation, like any picture you paste into it. If that is not all right for a photo, keep it out of the folder.
 - Finished pages contain no camera data and no GPS, and ask search engines to stay away. The tests check that.
 - Booking codes, flight numbers, prices and addresses from your notes are not used.
-- Claude never publishes your film. You send the video, or upload the folder yourself. An unlisted link is not a secret: anybody who gets it can open it.
+- Nothing goes online by itself. You send the video, or say "put my films online": Claude shows what would be public and asks first. An unlisted link is not a secret: anybody who gets it can open it.
 
 ## "Made with Photoplay"
 The front page and the covers carry this one small line, so that others can find the tool. It claims nothing: your films are yours. To remove it, set `"madeWith": false` in `photoplay.config.json`, or ask Claude to.

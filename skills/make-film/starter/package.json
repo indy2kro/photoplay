@@ -29,6 +29,7 @@
     "look": "node scripts/look.mjs",
     "movie": "node scripts/movie.mjs",
     "live": "node scripts/live.mjs",
+    "online": "node scripts/online.mjs",
     "uploaded": "node -e \"require('fs').copyFileSync('site-manifest.json','uploaded-manifest.json');console.log('Noted: the server now has this build.')\"",
     "example": "node scripts/example.mjs"
   }

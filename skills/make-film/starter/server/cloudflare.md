@@ -1,2 +1,4 @@
 ## Cloudflare Pages
-Create a Pages project with "Direct upload" and drag the folder `{{OUT}}` onto it. The build puts a file `_headers` into it that keeps search engines away. Put the address you get into `baseUrl`, build again, and upload again.
+`npm run online` shows what would be public, `npm run online -- login` signs in, `npm run online -- yes` uploads what changed, deletes the earlier upload and tests the result. `npm run online -- off` takes everything offline.
+
+By hand: create a Pages project with "Direct upload" and drag the folder `{{OUT}}` onto it (up to 1,000 files, about four films). Put the address you get into `baseUrl`, build again, and upload again. Cloudflare keeps every earlier upload at an address of its own: delete those under "Deployments", or a photo you removed can still be opened there.

@@ -14,6 +14,7 @@ fs.writeFileSync(slugFile, JSON.stringify(slugs, null, 2) + '\n');
 const blank = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title></title><link rel="icon" href="data:,"></head><body></body></html>\n', pub = 'build/public', put = (f, s) => { fs.mkdirSync(path.dirname(`${pub}/${f}`), { recursive: true }); fs.writeFileSync(`${pub}/${f}`, s); };
 fs.rmSync(pub, { recursive: true, force: true }); fs.mkdirSync('build/media', { recursive: true }); fs.mkdirSync('build/files', { recursive: true });
 for (const f of [...(atRoot ? [] : ['index.html']), 't/index.html', '_astro/index.html']) put(f, blank);
+if (/^(netlify|cloudflare)$/.test(KIND)) put('404.html', blank); /* without it Cloudflare answers every wrong address with the front page */
 if (KINDS[KIND]) put(KINDS[KIND][0], fs.readFileSync(`server/${KINDS[KIND][1]}`, 'utf8').replaceAll('\r\n', '\n'));
 for (const f of ['icon.png', 'touch.png', 'favicon.ico']) fs.copyFileSync(`assets/site/${f}`, `${pub}/${f}`);
 // The pictures go straight from the cache to the output folder, not through Astro. build/files remembers them, build/media is what the pages need.
