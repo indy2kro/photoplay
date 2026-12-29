@@ -58,7 +58,7 @@ const size = '(max-width:640px) 58vw, (max-width:1000px) 40vw, 420px';
   const view = (v) => { root.classList.toggle('list', v === 'list'); all('.view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); };
   const page = (n, y) => { S.forEach((s) => { s.hidden = s.dataset.page != n; }); all('.pager a').forEach((a) => a.dataset.page == n ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); all('.jump a').forEach((a) => { a.classList.toggle('here', a.dataset.page == n); a.hash === '#' + y ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
     const j = document.querySelector('.jump'), h = j?.querySelector('.here'); if (h) j.scrollLeft = h.offsetLeft - j.offsetLeft - 60; };
-  const go = (id, move) => { const s = S.find((s) => s.id === id) || S[0]; page(s.dataset.page, move ? s.id : ''); if (move) (root.classList.contains('list') ? s.querySelector('li') : s).scrollIntoView(); };
+  const go = (id, move) => { const s = S.find((s) => s.id === id) || S[0]; if (!s) return; /* every film has a password */ page(s.dataset.page, move ? s.id : ''); if (move) (root.classList.contains('list') ? s.querySelector('li') : s).scrollIntoView(); };
   all('.view,.pager').forEach((e) => { e.hidden = false; });
   view(keep(localStorage, 'films') === 'list' ? 'list' : 'year');
   all('.view button').forEach((b) => { b.onclick = () => { view(b.dataset.view); keep(localStorage, 'films', b.dataset.view); }; });

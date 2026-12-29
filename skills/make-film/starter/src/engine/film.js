@@ -312,7 +312,7 @@ function thud() { if (!ac || muted || ac.state !== 'running') return; const n = 
 function crash() { if (!ac || muted || ac.state !== 'running') return; const n = ac.sampleRate * .7, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), hits = [0, .03, .07, .12, .19, .27, .38]; for (let i = 0; i < n; i++) { const s = i / ac.sampleRate; for (const h of hits) if (s > h) d[i] += ((Math.random() * 2 - 1) * .5 + Math.sin((s - h) * (9000 + h * 21000))) * Math.exp(-(s - h) * 55) * (1 - h * 2); }
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'highpass'; f.frequency.value = 700; g.gain.value = .3; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); }
 const flash = $('#flash'); function toggle() { if (tt >= LEN - .05) return rewind(); setGo(!going); flash.className = going ? 'go' : 'paused'; void flash.offsetWidth; flash.classList.add('show'); }
-$('#start').onclick = () => { if (started) return; started = true; const s = film.find(s => new URLSearchParams(location.hash.slice(1)).get('s') === s.id); if (s) history.replaceState(null, '', location.pathname + (lock?.hash || '')); tt = t = s ? s.a + (s.x || 0) + .05 : 0; scrollTo(0, lastSet = Math.round(tt * PPS)); body.classList.remove('wait'); body.classList.add('run'); setGo(true); music(); $('#play').focus({ preventScroll: true }); };
+$('#start').onclick = () => { if (started) return; started = true; const h = location.hash, q = new URLSearchParams(h.slice(1)).get('s'), s = film.find(s => s.id === q || h === `#s=${s.id}` /* links from before the names were encoded */); if (s) history.replaceState(null, '', location.pathname + (lock?.hash || '')); tt = t = s ? s.a + (s.x || 0) + .05 : 0; scrollTo(0, lastSet = Math.round(tt * PPS)); body.classList.remove('wait'); body.classList.add('run'); setGo(true); music(); $('#play').focus({ preventScroll: true }); };
 $('#play').onclick = toggle;
 addEventListener('click', e => { if (started && !e.target.closest('button,#ctl,a')) toggle(); });
 $('#snd').onclick = e => { muted = !muted; e.currentTarget.classList.toggle('mute', muted); e.currentTarget.setAttribute('aria-label', muted ? ui.musicOn : ui.musicOff); sound(); };
@@ -328,6 +328,6 @@ addEventListener('keydown', e => { if (started && e.key === ' ' && e.target.tagN
 document.addEventListener('visibilitychange', () => { prev = performance.now(); sound(); });
 if (matchMedia('(hover:hover)').matches && !RM) addEventListener('pointermove', e => { px = e.clientX / vw * 2 - 1; py = e.clientY / vh * 2 - 1; });
 /* the language link changes the page and goes on at the same scene (src/components/Languages.astro) */
-window.__here = () => { const s = started && tt < END.a ? `s=${film.findLast(s => tt >= s.a + (s.x || 0)).id}` : ''; return lock ? lock.hash + (s && `&${s}`) : s && `#${s}`; };
+window.__here = () => { const s = started && tt < END.a ? `s=${encodeURIComponent(film.findLast(s => tt >= s.a + (s.x || 0)).id)}` : ''; return lock ? lock.hash + (s && `&${s}`) : s && `#${s}`; };
 window.__film = { film, LEN, time: () => tt, going: () => going, play: v => { jump(v); t = v; setGo(true); }, seek: v => { setGo(false); jump(v); t = v; }, at: v => { t = tt = v; render(); }, music: () => ac && [ac.state, +gain.gain.value.toFixed(2)] };
 requestAnimationFrame(frame);
