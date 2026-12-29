@@ -33,7 +33,7 @@ A free account at Cloudflare, without a bank card. Say "put my films online" to 
 | `npm run online` | Shows which films would be public, and where. Uploads nothing |
 | `npm run online -- login` | Once. A page of Cloudflare opens in the browser: sign up or sign in there. Photoplay does not see the password, and may only change your Pages websites |
 | `npm run online -- yes our-trips` | The first time. The address becomes `https://our-trips.pages.dev/`, or a similar one if somebody has it. Everybody who gets a link reads this name, so better no family name |
-| `npm run online -- yes` | Later: brings the website up to date. The earlier upload is deleted, so a removed photo is really gone there |
+| `npm run online -- yes` | Later: brings the website up to date. The earlier upload is deleted and removed addresses are closed, so a removed photo is really gone there |
 | `npm run online -- off`, then `off yes` | Deletes the website. Links that were sent stop working |
 
 Free accounts take 20,000 files (about 80 films) of up to 25 MB. `online.json` remembers the website: keep it. An address of your own: add it at Cloudflare (your Pages project, "Custom domains"), put it into `baseUrl`, and `npm run online -- yes`.
