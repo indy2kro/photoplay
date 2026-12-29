@@ -25,21 +25,7 @@ All in `photoplay.config.json`. Everything has a default that works, and Claude 
 | `landing` | `"root"` | `"root"` = the front page with all films is at the main address. `"hidden"` = the main address is blank, and the front page has a long address like the films. The films then have no "All films" button, so who gets one film does not find the others |
 | `outputDir` | `"site"` | Another folder for the finished website, for example one that is synced to the host. The build never touches files there that it did not make |
 
-### The easy way: `npm run online`
-A free account at Cloudflare, without a bank card. Say "put my films online" to Claude, or:
-
-| | |
-|---|---|
-| `npm run online` | Shows which films would be public, and where. Uploads nothing |
-| `npm run online -- login` | Once. A page of Cloudflare opens in the browser: sign up or sign in there. Photoplay does not see the password, and may only change your Pages websites |
-| `npm run online -- yes our-trips` | The first time. The address becomes `https://our-trips.pages.dev/`, or a similar one if somebody has it. Everybody who gets a link reads this name, so better no family name |
-| `npm run online -- yes` | Later: brings the website up to date. The earlier upload is deleted and removed addresses are closed, so a removed photo is really gone there |
-| `npm run online -- off`, then `off yes` | Deletes the website. Links that were sent stop working |
-
-Free accounts take 20,000 files (about 80 films) of up to 25 MB. `online.json` remembers the website: keep it. An address of your own: add it at Cloudflare (your Pages project, "Custom domains"), put it into `baseUrl`, and `npm run online -- yes`.
-
-### Only for some people
-Without more, everybody who has a link can open it. Cloudflare can ask for an email address first, and let in only those on your list (free for up to 50 people). It is set up by hand: in the dashboard under "Workers & Pages", your project, Settings, "Enable access policy", then [these steps](https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain), so that the main address is protected too and not only the previews. Put the email addresses of your people into the policy. Try it in a private browser window: the film must not open. Links then have no preview picture in chats. For the most private films, send only the video.
+Which place fits you, and how to get there: [`online.md`](online.md).
 
 ## Languages
 Buttons and menus are ready in English, German, French, Spanish, Italian, Portuguese, Dutch, Polish and Romanian. `pt-br` uses the words of `pt`. For another language, Claude adds an entry to `src/engine/ui.mjs`.

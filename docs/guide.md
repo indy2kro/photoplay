@@ -19,7 +19,7 @@
 | The video | "Give me the video, upright, for the phone" |
 | Settings | "The films should be in Portuguese first, and in English", "everything a bit slower, for Grandma" |
 | A second look | "Review the film before I send it" |
-| Online | "Put my films online", "Bring the website up to date", "Take it offline", "Only for the family" |
+| Online | "Put my films online", "Bring the website up to date", "Take it offline", "Only for the family", "Put them on my web hosting", "Copy them to my NAS" |
 
 ## What a first evening looks like
 > **You:** Make a film of our week in Lisbon. The photos are in D:/Photos/Lisbon.
@@ -85,6 +85,8 @@ For the version with buttons and maps, say **"Put my films online"**. You need a
 Everybody who has the link can open it and pass it on. Search engines are asked to stay away. Before you send it around, ask the friends who can be seen, and think twice about children. "Only for the family" is possible too: people then need an email address from your list.
 
 "Bring the website up to date" replaces the old version, "Take it offline" deletes it.
+
+You have web hosting, a server or a NAS already? "Put my films on my web hosting". [Which one fits me?](../skills/make-film/starter/docs/online.md) compares them all.
 
 ## New versions
 In Claude Code: `/plugin marketplace update photoplay`. That renews what Claude knows. Your folder keeps the player it has, so finished films do not change behind your back. To get the new player and tools there too, say **"Update my Photoplay folder"**. Your films, texts, settings and own effects stay, and Claude checks the films afterwards.

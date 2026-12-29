@@ -20,8 +20,11 @@ Never upload `photos`, `inbox`, `work`, `trips` or the whole project.
 |---|---|
 | **Cloudflare Pages (free), the easy way** | `npm run online`, or say "put my films online" to Claude. It signs in, uploads, sets the address and tests it |
 | Netlify (free for a few visitors) | Drag the folder `{{OUT}}` onto their page. Put the address you get into `baseUrl` in `photoplay.config.json`, build again and upload again: link previews need the real address |
-| Web space of a hosting company | Copy the content of the folder with your FTP program, or with the file manager of the host |
-| Your own server (Apache or nginx) | See the end of this page |
+| Web space of a hosting company | `npm run online -- connect`, once, then `npm run online -- yes ...`. Or `npm run online -- zip` for the file manager of the host. Or copy the content of the folder with your FTP program |
+| Your own server (Apache or nginx) | The same, and the end of this page |
+| A NAS at home | `npm run online -- yes "Z:/web/films" http://nas.local/films/` |
+
+All of them, step by step: `docs/online.md`.
 
 GitHub Pages works too, but there the photos sit in a repository. Check who can see it.
 

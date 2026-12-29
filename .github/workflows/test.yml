@@ -45,6 +45,11 @@ jobs:
         working-directory: films
       - name: Test going online, with a stand-in for the host
         run: node tests/online.mjs films
+      - name: Install rclone (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q rclone
+      - name: Test web hosting, a server, a NAS and the zip
+        run: node tests/server.mjs films
       - name: Record a video
         run: npm run movie -- moon --quick
         working-directory: films

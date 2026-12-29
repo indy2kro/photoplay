@@ -1,13 +1,16 @@
-/* Puts the finished website online with a free account at Cloudflare Pages, and takes it offline again. Only `yes` uploads, only `off yes` deletes.
+/* Puts the finished website online, with a free account at Cloudflare Pages or at a place of your own (scripts/server.mjs), and takes it offline again. Which one: docs/online.md. Only `yes` uploads, only `off yes` deletes.
      npm run online                     what would be public, and where. Uploads nothing
      npm run online -- login            sign in once, in the browser. The password goes to Cloudflare only
      npm run online -- yes <name>       the first time: the address becomes https://<name>.pages.dev/
      npm run online -- yes              later: brings what is online up to date
+     npm run online -- connect          web hosting or your own server: asks for the way in, once
+     npm run online -- yes <place> <address>   the first time there, such as  yes photoplay:public_html/films https://example.org/films/  or, for a NAS,  yes "Z:/web/films" http://nas.local/films/
+     npm run online -- zip              one file with everything, for hosts where you upload in the browser
      npm run online -- off [yes]        what would be deleted there; with yes: takes everything offline
    online.json remembers the project. The tool of Cloudflare (wrangler, open source) goes into build/cloudflare at the first use, about 190 MB. */
-import './plain.mjs'; import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { conf } from '../src/engine/lang.mjs';
+import './plain.mjs'; import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { conf } from '../src/engine/lang.mjs'; import * as server from './server.mjs';
 const [what = 'show', ...more] = process.argv.slice(2), NOTE = 'online.json', CONF = 'photoplay.config.json', json = f => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null, stop = m => { console.error(`\n${m}`); process.exit(1); }, OUT = path.resolve(conf.outputDir || 'site');
-if (!['show', 'login', 'yes', 'off'].includes(what)) stop(`"${what}" is not known. Possible: npm run online, npm run online -- login, npm run online -- yes <name>, npm run online -- off`);
+if (!['show', 'login', 'connect', 'yes', 'zip', 'off'].includes(what)) stop(`"${what}" is not known. Possible: npm run online, npm run online -- login, npm run online -- yes <name>, npm run online -- connect, npm run online -- zip, npm run online -- off. More: docs/online.md`);
 let mine = json(NOTE); const local = /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(conf.baseUrl);
 
 /* the tool of Cloudflare. One exact version: the texts and answers below are those of this version. It runs in a folder of its own, so that it finds no other settings. No usage statistics */
@@ -40,16 +43,25 @@ if (what === 'show') { build(); const { now, n, mb } = files(), up = json('uploa
   console.log(`${mine ? `Online: ${conf.baseUrl}` : local ? 'Not online yet.' : `The settings have the address ${conf.baseUrl}, but this command did not put the films there.`}`);
   console.log(`\nWith "yes" these would be public, ${n} files, ${mb.toFixed(0)} MB:\n- ${t.join('\n- ')}`);
   console.log(conf.landing === 'root' ? '\nThe front page shows all of them: who has the address sees every film.' : '\nThe front page is hidden: who gets the link of one film sees that film only.');
-  console.log('Everybody who has a link can open it and pass it on, without a password. To limit who can open the films: docs/settings.md, "Only for some people".');
-  if (mine && up) { const add = Object.keys(now).filter(f => up[f] !== now[f]).length, off = Object.keys(up).filter(f => !(f in now)).length; console.log(add || off ? `Since the last upload: ${add} files new or changed, ${off} removed.` : 'Nothing has changed since the last upload.'); }
+  console.log('Everybody who has a link can open it and pass it on, without a password. To limit who can open the films: docs/online.md, "Only for some people".');
+  if (mine && up) { const add = Object.keys(now).filter(f => up[f] !== now[f]).length, off = Object.keys(up).filter(f => !(f in now)).length; console.log(add || off ? `Since the last upload: ${add} files new or changed, ${off} removed.` : 'Nothing has changed since the last upload.'); } if (!mine) console.log('Which place fits you: docs/online.md');
   console.log(`\nNothing was uploaded. To do it: npm run online -- yes${mine ? '' : ' <name>'}`); process.exit(0); }
 
+if (what === 'connect') { await server.connect(stop); process.exit(0); }
+if (what === 'zip') { build(); const { now } = files(), up = json('uploaded-manifest.json')?.files, all = Object.keys(now), more = up && all.filter(f => up[f] !== now[f]), gone = up ? Object.keys(up).filter(f => !(f in now)) : []; fs.rmSync('build/website-changes.zip', { force: true });
+  console.log(`${path.resolve('build/website.zip')}: everything, ${server.zip(OUT, all, 'build/website.zip').toFixed(0)} MB`); if (more?.length && more.length < all.length) console.log(`${path.resolve('build/website-changes.zip')}: only what is new since the last upload, ${server.zip(OUT, more, 'build/website-changes.zip').toFixed(0)} MB`);
+  console.log(`Upload it in the file manager of your host, into the folder of the website, and unpack it there ("Extract"). Then delete the zip there: it has all your films in it.${gone.length ? `\nDelete these ${gone.length} removed files there too, or they can still be opened: the list is in DEPLOY.md.` : ''}\nAfterwards: npm run live, and npm run uploaded.`); if (local) console.log(`First put the address into "baseUrl" in ${CONF} and do this again: the previews in chats need it.`); process.exit(0); }
+
 if (what === 'off') { if (!mine) stop(`This command did not put anything online: there is no ${NOTE}.`);
-  if (more[0] !== 'yes') { console.log(`This deletes the website ${mine.address} at Cloudflare, with all films. Links that were sent stop working. The films on this computer stay.\nNothing was deleted. To do it: npm run online -- off yes`); process.exit(0); }
+  if (more[0] !== 'yes') { console.log(`This deletes the website ${mine.address} ${mine.host === 'server' ? `in ${mine.place}` : 'at Cloudflare'}, with all films. Links that were sent stop working. The films on this computer stay.\nNothing was deleted. To do it: npm run online -- off yes`); process.exit(0); }
+  if (mine.host === 'server') { server.off({ mine, OUT, NOTE, conf, set, stop, json }); process.exit(0); }
   install(); signedIn(); const r = run(['pages', 'project', 'delete', mine.project, '--yes']); if (!r.ok) stop(`Cloudflare did not delete it. The films are still online.\n${r.all}\nBy hand: https://dash.cloudflare.com, Workers & Pages, ${mine.project}, Settings, Delete project`);
   fs.rmSync(NOTE); fs.rmSync('uploaded-manifest.json', { force: true }); if (conf.baseUrl === mine.address) set('baseUrl', 'http://localhost:4321/'); console.log(`${mine.address} is offline. Copies that somebody saved, and preview pictures in chats, can still exist.`); process.exit(0); }
 
 /* yes */
+/* the check of the live website, some times: a new version needs a moment until it is everywhere */
+const live = async waits => { let r; for (const s of waits) { await new Promise(ok => setTimeout(ok, process.env.PHOTOPLAY_WRANGLER ? 300 : s * 1000)); r = spawnSync(process.execPath, ['scripts/live.mjs'], { encoding: 'utf8' }); if (r.status === 0) break; } return r; };
+if (mine ? mine.host === 'server' : server.isPlace(more[0])) { await server.yes({ mine, more, conf, local, OUT, NOTE, files, build, set, stop, json, live }); process.exit(0); }
 const name = more[0]; if (mine && name && name !== mine.project) stop(`The films are already online as "${mine.project}". Another name would be a second website. First: npm run online -- off yes`);
 if (!mine) { if (!name) stop('Choose a name for the address: npm run online -- yes <name>\nIt becomes https://<name>.pages.dev/. Everybody who gets a link sees it, so better no family name.'); if (!/^[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?$/.test(name)) stop(`"${name}" cannot be an address. Use small letters a to z, digits and dashes, 58 at most.`);
   if (!local) stop(`The settings already have an address: ${conf.baseUrl}. If the films shall move to Cloudflare, set "baseUrl" in ${CONF} to "http://localhost:4321/" first. What is at the old address stays there until you delete it.`); }
@@ -69,10 +81,10 @@ const id = fs.existsSync(log) && fs.readFileSync(log, 'utf8').split('\n').filter
 /* every upload keeps an address of its own at Cloudflare. The earlier ones go, or a removed photo would stay reachable there */
 let cleaned = 0; for (let i = 0; id && i < 40; i++) { const l = run(['pages', 'deployment', 'list', '--project-name', mine.project, '--json']), all = l.ok && data(l); if (!all) { left.push('the list could not be read'); break; } if (!all.some(d => d.Id === id)) { if (i < 5) { await new Promise(ok => setTimeout(ok, 2000)); continue; } left.push('the new upload is not in the list'); break; } const old = all.filter(d => d.Id !== id); if (!old.length) break; const before = cleaned; for (const d of old) if (run(['pages', 'deployment', 'delete', d.Id, '--project-name', mine.project, '--force']).ok) cleaned++; if (cleaned === before) { left.push(...old.map(d => d.Deployment)); break; } }
 if (!id) left.push('the number of the new upload is missing');
-/* is everything there? The new version needs a moment until it is everywhere */
+/* is everything there? */
 const door = await fetch(conf.baseUrl, { redirect: 'manual' }).then(r => /cloudflareaccess\.com/.test(r.headers.get('location') || ''), () => false); /* only for some people: this check cannot go in either */
-let live = { status: 0 }; if (!door) for (const wait of [3, 10, 25, 45]) { await new Promise(ok => setTimeout(ok, process.env.PHOTOPLAY_WRANGLER ? 300 : wait * 1000)); live = spawnSync(process.execPath, ['scripts/live.mjs'], { encoding: 'utf8' }); if (live.status === 0) break; }
-if (live.status !== 0) stop(`Uploaded, but not everything at ${conf.baseUrl} is as it should be yet:\n${live.stdout}${live.stderr}\nWait some minutes, then: npm run live`);
+const seen = door ? { status: 0 } : await live([3, 10, 25, 45]);
+if (seen.status !== 0) stop(`Uploaded, but not everything at ${conf.baseUrl} is as it should be yet:\n${seen.stdout}${seen.stderr}\nWait some minutes, then: npm run live`);
 fs.copyFileSync('site-manifest.json', 'uploaded-manifest.json');
 if (left.length) stop(`Online: ${conf.baseUrl}\nBUT earlier uploads may still be reachable, also photos you removed: ${left.join(', ')}\nTry again: npm run online -- yes. Or delete them by hand: https://dash.cloudflare.com, Workers & Pages, ${mine.project}, Deployments`);
 console.log(`${door ? 'Online, only for the people you chose (so not checked from here)' : 'Online and complete'}: ${conf.baseUrl}${cleaned ? `\n${cleaned} earlier upload${cleaned > 1 ? 's' : ''} deleted.` : ''}\nThe address of every film is in DEPLOY.md. Open one on a phone, with sound.`);
