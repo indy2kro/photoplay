@@ -2,6 +2,8 @@
 
 **Turns the photos of a trip into a short film.** Not a slideshow: real photos, camera moves, big lettering that stands behind people, a story, music. A [Claude Code](https://claude.com/claude-code) plugin.
 
+**[▶ Watch the example films](https://indy2kro.github.io/photoplay/)**, in English or German, on a computer or a phone.
+
 You say: *"Make a film of our week in Rome. The photos are in D:/Photos/Rome, the plan is in my Google Drive."*
 
 You get:
@@ -9,9 +11,9 @@ You get:
 - **a small website** with the same film, where people can pause, tap things and open a map of the trip
 - a front page that collects all your films by year
 
-![Five scenes from each of the two example films](docs/examples.jpg)
+[![Five scenes from each of the two example films](docs/examples.jpg)](https://indy2kro.github.io/photoplay/)
 
-*The two example films, made from the same 15 public domain photos. Above: "My First Guests", told by the Moon. Below: "Eight Days in July", a travel diary.*
+*The two example films, made from the same 15 public domain photos. Above: ["My First Guests"](https://indy2kro.github.io/photoplay/t/moon/), told by the Moon. Below: ["Eight Days in July"](https://indy2kro.github.io/photoplay/t/apollo/), a travel diary.*
 
 A film can also have a map with a star at every highlight. Each star leads to its part of the film:
 
@@ -98,7 +100,7 @@ The front page and the covers carry this one small line, so that others can find
 | `skills/make-film/example` | The two example films, with sources |
 | `docs/guide.md` | The guide for people |
 
-To see the examples without Claude:
+To make the examples yourself, without Claude:
 ```bash
 git clone https://github.com/indy2kro/photoplay
 cd photoplay

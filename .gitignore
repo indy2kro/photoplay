@@ -3,4 +3,17 @@ __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
-.claude/settings.local.json
+
+# Film projects made inside this folder while trying things out: they have private photos, names and addresses in them
+/my-films/
+/our-films/
+/films/
+
+# Personal files of AI tools. What everybody shares stays in: CLAUDE.md, skills/, .claude-plugin/
+/.claude/
+CLAUDE.local.md
+/.aider*
+/.codex/
+/.cursor/
+/.gemini/
+/.windsurf/
