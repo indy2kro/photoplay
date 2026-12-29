@@ -18,6 +18,7 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "photos": "node scripts/py.mjs gather",
+    "plan": "node scripts/py.mjs plan",
     "py": "node scripts/py.mjs",
     "music": "node scripts/py.mjs music",
     "font": "node scripts/font.mjs",

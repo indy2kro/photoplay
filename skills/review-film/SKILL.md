@@ -1,6 +1,6 @@
 ---
 name: review-film
-description: Use before a Photoplay film is shown to somebody, called finished or put online, and when somebody asks to review, test, check or proofread a film, asks "is it ready", or changed the player, styles or scripts. Only in a folder with photoplay.config.json.
+description: Use before the plan of a Photoplay film is shown to the user, before a film is shown to somebody, called finished or put online, and when somebody asks to review, test, check or proofread a film, asks "is it ready", or changed the player, styles or scripts. Only in a folder with photoplay.config.json.
 ---
 
 # Review a film
@@ -8,6 +8,17 @@ description: Use before a Photoplay film is shown to somebody, called finished o
 The one who made a film no longer sees it. This is a second look with fresh eyes, by somebody who tries to find faults and does not explain them away. It ends with a list of findings, not with praise.
 
 **Who reviews:** if you can start a subagent, give it this file, the film's id and the project folder, and nothing about what you think of the film. If you made the film and cannot, start from the pictures again, not from your memory of the plan. The reviewer changes no source file (`src`, `scripts`, `assets`, `photos`, settings). The commands below write to `site`, `work` and `movies`; that is fine.
+
+## A plan, before the film is made
+Only when there is no film yet: `trips/<id>.plan.json`. Then this part and section 3 are the whole review.
+1. `npm run plan -- <id>`, and look at the page: `work/<id>/plan/index.html`. What it lists under "Still to look at" is where you start.
+2. Open **every photo of the plan in large**, the file itself (`file` in `work/<id>/index.json`), not only the sheet. Sharp? Faces whole, in the light, eyes open? Large enough on a phone, where an upright cut of a wide photo is all that is left? Room for the big word beside or above the heads?
+3. Look for what must be hidden and is not in the plan: number plates, house numbers, street signs, name tags, screens, company or hotel names on clothes, strangers' children.
+4. Go through the `best` sheets: a better photo of the same moment, a highlight that is missing, two scenes that show the same.
+5. Lines: does the photo show what the line says? Is each proof really one? Does the second line turn the first? Read them one after the other: the same joke twice, a story that stops in the middle, more than one idea in a scene?
+6. Is one scene special, one quiet, and does the end belong to the beginning?
+
+Report as in section 5. The user sees the plan when no **Must** is open.
 
 ## 1. The machine part
 ```bash
@@ -30,6 +41,8 @@ Open the sheets of **both** screens and every language. They show one or two mom
 | Words | Unreadable on this background. Too large in one language because the word is short. Hidden behind the person so that nobody can guess it |
 | Lines | A subtitle over something important. A joke whose photo does not show it. The same joke twice |
 | Things that were hidden | A blurred face or number plate that is still sharp in the cutout in front, or in another scene with the same photo |
+| Small signs | House numbers, street names, number plates in the background, the name of a hotel or company on a cap: large on a television. Look at the photo, not at the sheet |
+| End card | The people cover the credits on a phone held sideways: `npm run look -- <id> sideways end` |
 | Drawings | Under a subtitle, in front of a person, a face cut by the edge of the screen (a cut body is often on purpose) |
 | Counters, numbers | The count in the corner against what the photo shows. Who took the picture is there too |
 | Buttons, icons | Hard to see on a pale end card |
@@ -40,6 +53,7 @@ Open the sheets of **both** screens and every language. They show one or two mom
 ## 3. Is it true, is it kind, is it private?
 Go through all texts of the film file, also `alt`, `card`, `places` and the other languages.
 The facts are in the notes that `trips/<id>.json` lists, in `inbox/<id>/facts.md`, `work/<id>/days.md` and the answers of the user.
+- **As agreed:** is it the film of `trips/<id>.plan.json`, if there is one? Other photos or lines than the user said yes to are named in the report.
 - **True:** for each claim, which photo or which answer of the user shows it? A number from general knowledge needs a source in `CREDITS.md`, or it goes. A plan is not enough. Names, places and dates spelled right, with all accents?
 - **Kind:** would the person in the picture laugh too? Nothing on bodies, looks, fear, tears, or a child who looks silly.
 - **Private:** no booking codes, prices, addresses, hotel names with dates, licence plates, name tags, documents or screens that can be read in a photo. Strangers' children? `neverShow` and the other wishes in `photoplay.config.json`?

@@ -13,7 +13,7 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 | A photo gone | Swap it, or delete its scene. Search the file for the number in `p`, `b`, `c`, and in `see` of the star map. The story around it must still make sense |
 | A person gone everywhere | Every scene of every film. Look at the pictures, do not search for the name only |
 | Other music | `npm run music -- <id> song.mp3 [start] [seconds]`, or `src/music/<id>.py` |
-| More photos | `trips/<id>.json`, then `npm run photos -- <id>`. The numbers of the photos can change: compare `work/<id>/index.json` before and after |
+| More photos | `trips/<id>.json`, then `npm run photos -- <id>`. The numbers of the photos can change: compare `work/<id>/index.json` before and after, and correct the film file and `trips/<id>.plan.json` |
 | Words of the buttons, the front page | `site` in `photoplay.config.json`, or `src/engine/ui.mjs` |
 | "Made with Photoplay" gone | `"madeWith": false` in `photoplay.config.json` |
 | The films online, up to date there, or offline again | "Online" below |

@@ -14,6 +14,7 @@
 | Notes in an app | "The plan is in Notion, the page is called Rome 2025" (with the connector switched on in Claude) |
 | A wish for the style | "No talking animals please, something calm" or "tell it from the view of the rental car" |
 | Facts | "On photo 12 it is Ana who fell into the fountain, and she thinks it is funny" |
+| The plan | "Scene 4 with the other photo", "that joke is not funny, leave it out", "yes, make it" |
 | Changes | "The text at the bridge is too fast", "a better photo for the market", "shorter" |
 | Languages | "Also in Spanish, for my parents" |
 | The video | "Give me the video, upright, for the phone" |
@@ -31,6 +32,10 @@
 > **Claude:** 412 photos, 6 days, 88 good moments. Three ways to tell it: *1.* a travel diary, a safe choice. *2.* the city's tram 28 tells it, and thinks you came only for the tram. *3.* a menu: every day is a dish. I would take the second, you are on that tram four times. Here is a sheet with the 18 photos I would use. Who is on photo 7? Did it really rain on Thursday?
 >
 > **You:** The tram. 7 is Rui, and yes, it rained. Not photo 12.
+>
+> **Claude:** The plan is ready: `our-films/work/lisbon/plan/index.html`. 14 scenes, each with its photo and its lines. One question: in scene 5 the tram says you missed it twice. Is that true?
+>
+> **You:** Three times! And take the other photo of the bridge.
 >
 > **Claude** works for a while: cuts people out, draws a tram, writes the music and the lines, tests, reviews. Then: `movies/lisbon.mp4` and http://localhost:4321/. What should change?
 >
@@ -64,6 +69,7 @@ The two example films show how far apart the same photos can end up:
 our-films/
   photoplay.config.json   people, languages, tone, privacy, "madeWith"
   trips/rome.json         where the photos and notes of one trip are
+  trips/rome.plan.json    what the film will be, scene by scene, before it is made
   src/films/rome.mjs      the film: photos, words, times
   src/words/pt/rome.mjs   its text in another language
   movies/rome.mp4         the video

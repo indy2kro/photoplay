@@ -3,6 +3,7 @@
 One film is one file, `src/films/<id>.mjs`. Text is written in the first language of `photoplay.config.json`. The player is `src/engine/film.js`. Finished films to copy from: `moon.mjs` (narrator, tap moment) and `apollo.mjs` (diary, star map), in the `example/src/films` folder of the skill, or here after `start.mjs --example`.
 
 - [Top of the file](#top-of-the-file)
+- [The plan](#the-plan)
 - [Picture names](#picture-names)
 - [Scenes](#scenes)
 - [Effects](#effects)
@@ -25,6 +26,37 @@ One film is one file, `src/films/<id>.mjs`. Text is written in the first languag
 | `card` | Poster on the front page: `place`, `when`, `date` (sorts and groups by year), `by`, `bg`, `fg`, `title` (CSS), `art` = list of [picture, CSS]. Drawn, no people |
 | `places` | The star map, optional |
 | `scenes` | `timed([ ... ])` |
+
+## The plan
+Before a film is made, `trips/<id>.plan.json` says what it will be. `npm run plan -- <id>` makes a page of it, `work/<id>/plan/index.html`, to open in a browser: every scene with its photo, the second choice, the words and how we know that they are true. It stays on this computer and is never part of the website.
+
+```json
+{
+  "title": "Rain in Rome", "when": "June 2025",
+  "idea": "Two sentences: who tells it, and what is funny about it.",
+  "look": "Colours, letters, music.",
+  "ask": ["Did it really rain on Thursday?"],
+  "scenes": [
+    { "id": "cover", "drawing": "An umbrella in front of the Colosseum", "word": "Rain in Rome" },
+    { "id": "bridge", "photo": 12, "other": [14, 15], "word": { "en": "Sunny", "it": "Sole" },
+      "say": { "en": ["The forecast said sun.", "It did not say where."], "it": ["Le previsioni dicevano sole.", "Non dicevano dove."] },
+      "proof": "photo 12: everybody is wet", "hide": "number plate, left", "special": true }
+  ]
+}
+```
+
+| Field of a scene | Meaning |
+|---|---|
+| `photo` | The number of the photo, or a list. Or `drawing`: what will be drawn. A scene needs one of them |
+| `other` | Photos of the same moment that could be used instead, a list |
+| `word`, `say` | The big word, and the lines as a list. Plain text is in the language of the film file; with several languages, one entry for each |
+| `proof` | Which photo, note or answer shows that the lines are true |
+| `hide`, `note` | What must be made unreadable, and anything else to know |
+| `special` | `true` for the moment people will talk about |
+| `sharp` | `true` when you looked at the photo in large and it is sharp enough, although the tool says it may be blurred |
+| `any_order` | `true` when this scene is out of the order of the days on purpose |
+
+It stops when a photo does not exist. It points out a photo that is used twice or may be blurred, a scene without proof, days out of order, and missing translations. Crops from `work/<id>/crops.json` are shown, all other repairs come later.
 
 ## Picture names
 The number is the photo's `n` in `work/<id>/index.json`, also printed on the sheets.
@@ -83,7 +115,7 @@ Each scene has a `type`, a unique `id` and `dur` (seconds, at least). Positions 
 | `climb` | Photos above each other, joined by ladders, for hikes and stairs |
 | `chart` | An old map that fills in |
 | `window`, `mosaic` | Openings: a look through a window, a mosaic that falls apart |
-| `end` | The last scene: `word`, `group` (cutout cropped to its edges, `tight` = width / height), `crowd` (drawings), `credits`, `small`, `small_word`, `phone_word`, `clear` = room for the word |
+| `end` | The last scene: `word`, `group` (cutout cropped to its edges, `tight` = width / height of that file; with an empty border the people sit too low and cover the credits), `crowd` (drawings), `credits`, `small`, `small_word`, `phone_word`, `clear` = room for the word |
 
 The exact fields of a type stand where it is built, in `src/engine/film.js` and `extras.js`.
 

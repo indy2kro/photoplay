@@ -13,7 +13,7 @@ Photoplay was taken from a real project: one family, 25 trips, films of one to f
 - **Nothing may wait for the viewer.** A free painting game confused people because it had no end. Every effect has a clear goal, shows how many taps are left, and finishes by itself.
 
 ## How to work with the user
-- Two stops are enough: the story, and the finished film. Long questionnaires and forms for tagging people were rejected. Short questions in plain text got good answers.
+- Three stops: the story, the plan with its photos, the finished film. At first there was no plan to look at, and weak photos, wrong facts and half-visible number plates came up when everything was built. Reviewed on paper first, the same faults cost minutes. Long questionnaires and forms for tagging people were rejected. Short questions in plain text got good answers.
 - "Continue with the others, I will look at the end" is an order: then choose by yourself, collect the questions, and mark the films as waiting for approval.
 - A wish for one film is often a wish for all. Ask once, then write it into `photoplay.config.json` or `CLAUDE.md`.
 - After a comment, look for the same fault in every scene and every film.
@@ -29,6 +29,8 @@ Photoplay was taken from a real project: one family, 25 trips, films of one to f
 | Cutout is poor | Plain photo, no `fg`. A bad edge spoils the whole scene |
 | 3000 photos | `overview` first, find the story, then the `best` sheets for those parts only |
 | `film_photos` runs again | A repair made on the result (`lift`) is gone: write the call into a comment in the film file and run it again. `blur` is remembered |
+| Small writing nobody noticed | House numbers, street signs, number plates of parked cars, the hotel on a cap. Look for them in the original while planning, and write them under `hide` in the plan |
+| A blur over the edge of a cutout | A bright rim around the person. Keep the area inside the outline |
 | Something was blurred in the photo | The cutout in front of it is a second copy. Use `blur`, which changes all copies, and look at the finished scene |
 | More photos arrive later | The numbers change, and with them crops and scenes. Get everything first |
 
@@ -40,6 +42,8 @@ Photoplay was taken from a real project: one family, 25 trips, films of one to f
 | Word unreadable on a pale photo | Move it, or put it into the colour band above the photo with `tuck: .05` |
 | Drawing hidden by the cutout on phones | `front: 1` |
 | Short word becomes huge in another language | A smaller size for that language in `scenes` of the translation |
+| Group on the end card sits too low and covers the credits, sideways phones first | The cutout has an empty border. Crop the file to its edges, and `tight` = its real width / height |
+| Button text in a language is longer and touches the word | `stay: 1` on the word, or its own `m` position in `scenes` of the translation |
 | Black scene, no error | An effect overwrote a field that belongs to the player: `a`, `b`, `el`, `c`, `w`, `F`, `K` |
 | Fits on the computer, not on the phone | Both sheets, every time |
 

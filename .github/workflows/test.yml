@@ -43,6 +43,8 @@ jobs:
       - name: Test the films
         run: npm run check
         working-directory: films
+      - name: Test the plan of a film
+        run: node tests/plan.mjs films
       - name: Test going online, with a stand-in for the host
         run: node tests/online.mjs films
       - name: Install rclone (Linux)

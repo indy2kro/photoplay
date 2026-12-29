@@ -5,6 +5,7 @@ const run = (...a) => new Promise((ok, no) => { const p = spawn(process.execPath
 const step = async (what, f) => { const t = Date.now(); process.stdout.write(`${what} ... `); await f(); console.log(`${((Date.now() - t) / 1000).toFixed(0)} s`); };
 try {
   await step('Sorting the photos', async () => { for (const id of F) await py('gather', id); });
+  await step('The plan, as a page: work/moon/plan/index.html', () => py('plan', 'moon'));
   await step('Grading them, cutting out the astronauts', async () => { fs.writeFileSync('work/moon/crops.json', '{ "3": [0, 0.04, 1, 0.94], "8": [0.02, 0, 0.97, 0.9] }'); await py('film_photos', 'moon', '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15'); await py('film_layers', 'moon', '5', '6', '8'); await py('film_props', 'moon', '2', '4', '11'); fs.cpSync('work/moon/masters', 'work/apollo/masters', { recursive: true }); });
   await step('Drawings and music', () => Promise.all([(async () => { await run('src/art/moon.mjs'); await run('src/art/apollo.mjs'); await run('src/art/apollo.mjs', '--lang', 'de'); })(), py('music', 'moon'), py('music', 'apollo')]));
   await step('Link previews and tab icons', async () => { for (const id of F) await run('scripts/cover.mjs', id); });
