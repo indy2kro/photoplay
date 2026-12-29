@@ -84,4 +84,4 @@ npm run preview                   # in the background: http://localhost:4321/
 ```
 Give the path of the video and the local address. Say what the review found and what you decided about it, and what nobody has checked: how the music sounds, and a real phone. Ask what to change. Changes: use the `change-film` skill.
 
-When they want it online: ask where (web space of a hosting company, own server with Apache or nginx, Netlify, Cloudflare, or "no idea": then Netlify), set `server` and `baseUrl`, build. `DEPLOY.md` then explains the steps for that host. Tell them that an unlisted address can be passed on by anybody who has it. The user uploads, not you.
+When they want to share it: a video in a chat needs no website, so offer that first. For the version to play with, follow "Online" in the `change-film` skill.

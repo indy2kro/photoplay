@@ -16,6 +16,7 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 | More photos | `trips/<id>.json`, then `npm run photos -- <id>`. The numbers of the photos can change: compare `work/<id>/index.json` before and after |
 | Words of the buttons, the front page | `site` in `photoplay.config.json`, or `src/engine/ui.mjs` |
 | "Made with Photoplay" gone | `"madeWith": false` in `photoplay.config.json` |
+| The films online, up to date there, or offline again | "Online" below |
 | The address of the site, or another host | `baseUrl` and `server` (`static`, `apache`, `nginx`, `netlify`, `cloudflare`) in `photoplay.config.json`, then build |
 | Everything is too fast | `readingTime` in `photoplay.config.json`, not single lines |
 | Another default language | The order of `languages`, and `writtenIn` = the language the film files are written in. Then `npm run cover -- <id>` for every film. Only to open in the visitor's language: `openInVisitorsLanguage` |
@@ -28,7 +29,20 @@ description: Use when somebody wants to change a film made with Photoplay, such 
 3. `npm run build`, then `npm run check -- <id>:<scene>+<scene>` and `npm run look -- <id> phone changed`, `desktop changed` (at the same time). View the pictures.
 4. Then plain `npm run check`. It tests only what the change can have broken. More than a few words or one photo changed, or something in the player: run the `review-film` skill too.
 5. Make the video again if they have one: `npm run movie -- <id>` (and `phone`).
-6. Say what changed. If the film is online, `DEPLOY.md` lists what to upload **and what to delete there**: a removed photo stays reachable until its file is deleted.
+6. Say what changed. If the film is online, offer to bring it up to date there. With `online.json`: "Online" below. Otherwise `DEPLOY.md` lists what to upload **and what to delete there**: a removed photo stays reachable until its file is deleted.
+
+## Online
+Ask where, if they did not say: "no idea" or "free" = Cloudflare, with the steps here. Web space of a hosting company, own server, Netlify: set `server` and `baseUrl`, build, and `DEPLOY.md` has the steps. There the user uploads, not you.
+
+1. The film must be finished: `npm run check` says "All clear", and `review-film` found no open Must.
+2. `npm run online` shows what would be public. It uploads nothing.
+3. Tell them in plain words: which films (all of them, not only the new one), who can be seen in them, that everybody with a link can open it and pass it on, and that the front page shows all films (`landing: "hidden"` changes that). Only for some people: `docs/settings.md`. Children, or friends who were not asked: say so. Let them choose the name in the address, better no family name.
+4. The first time: the tool of Cloudflare is downloaded (190 MB). `npm run online -- login` opens their browser. They sign up or sign in there themselves. Never ask for a password or a code, and never type one.
+5. Ask: put exactly these films online, at this address? **Wait for a clear yes to that, every time.** A yes from last time, or "looks good" about a film, is not one.
+6. `npm run online -- yes <name>`, later without the name. It must end with "Online and complete". If it says that earlier uploads may still be reachable, tell them, and try again.
+7. Give the address, and the ones of the films from `DEPLOY.md`. Not checked: a real phone.
+
+Offline: `npm run online -- off` says what is deleted. After their yes, `off yes`.
 
 ## Update
 A project has its own copy of the player, tools and tests; `.photoplay.json` says of which version. When the plugin is newer (`version` in its `.claude-plugin/plugin.json`), say so and offer it, but not in the middle of other work:
@@ -38,4 +52,4 @@ A project has its own copy of the player, tools and tests; `.photoplay.json` say
 
 A wish that holds for all films ("never show the hotel") goes into `photoplay.config.json`, under `privacy` or `tone`.
 
-Never change or delete `slugs.json`: links that were sent would stop working. Never touch the original photos. Never upload anything yourself.
+Never change or delete `slugs.json`: links that were sent would stop working. Never touch the original photos. Never upload anything, except with "Online" above and after their yes.

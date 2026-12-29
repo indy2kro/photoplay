@@ -20,8 +20,9 @@ cd my-films
 npm run setup
 npm run example
 npm run check
+node ../tests/online.mjs .
 ```
-`my-films` is ignored by git. It is a copy: carry a change that works back into `starter` or `example`. For the skills: `claude --plugin-dir .` starts Claude Code with this folder as the plugin, and `claude plugin validate .` checks it.
+`my-films` is ignored by git. It is a copy: carry a change that works back into `starter` or `example`. The last line tests `npm run online` with a stand-in for Cloudflare, without an account. When you raise the version of wrangler in `scripts/online.mjs`, try it with a real account too: login, yes, yes again, off. For the skills: `claude --plugin-dir .` starts Claude Code with this folder as the plugin, and `claude plugin validate .` checks it.
 
 GitHub runs the same on Windows, macOS and Linux for every pull request. After a merge to `main` it publishes the example films at https://indy2kro.github.io/photoplay/.
 

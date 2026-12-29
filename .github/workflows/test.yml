@@ -43,6 +43,8 @@ jobs:
       - name: Test the films
         run: npm run check
         working-directory: films
+      - name: Test going online, with a stand-in for the host
+        run: node tests/online.mjs films
       - name: Record a video
         run: npm run movie -- moon --quick
         working-directory: films
